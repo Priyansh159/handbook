@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priyansh Rana — Interview Prep Handbook (1 YOE Full Stack)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF8F2;
+  --paper-2:#F1EDE3;
+  --ink:#1E2A38;
+  --ink-soft:#4A5A6A;
+  --line:#D8D2C4;
+  --teal:#0E6E6E;
+  --teal-soft:#E3F0EE;
+  --mark:#FFE566;
+  --spine-lang:#0E6E6E;
+  --spine-fe:#B0532B;
+  --spine-be:#3D5A99;
+  --spine-devops:#7A5AA0;
+  --spine-core:#8A6D1F;
+  --spine-hr:#A04A5E;
+  --code-bg:#22303F;
+  --code-ink:#E8EDF2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:
+    linear-gradient(var(--paper) 0 0) padding-box,
+    var(--paper);
+  background-image:
+    linear-gradient(rgba(30,42,56,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30,42,56,.045) 1px, transparent 1px);
+  background-size:28px 28px;
+  color:var(--ink);
+  line-height:1.65;
+  overflow-x:hidden;
+  font-size:15.5px;
+}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:250px 1fr;gap:0;min-height:100vh}
+/* ---------- Sidebar ---------- */
+nav.side{
+  border-right:2px solid var(--line);
+  background:var(--paper-2);
+  padding:26px 0 40px;
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+}
+.brand{padding:0 20px 18px;border-bottom:2px solid var(--line);margin-bottom:14px}
+.brand h1{font-family:'Zilla Slab',serif;font-size:1.22rem;font-weight:700;line-height:1.25}
+.brand p{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--ink-soft);margin-top:6px;letter-spacing:.04em}
+nav.side a.tab{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 20px;color:var(--ink);text-decoration:none;
+  font-size:.85rem;font-weight:500;border-left:4px solid transparent;
+}
+nav.side a.tab:hover{background:rgba(14,110,110,.08)}
+nav.side a.tab .dot{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+nav.side .grp{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);padding:16px 20px 6px}
+/* ---------- Main ---------- */
+main{padding:34px 40px 90px;min-width:0}
+.searchbar{position:sticky;top:0;z-index:30;background:var(--paper);padding:10px 0 14px;border-bottom:2px solid var(--line);margin-bottom:26px}
+.searchbar input{
+  width:100%;padding:11px 16px;font:inherit;font-size:.92rem;
+  border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);
+}
+.searchbar input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.hero{margin-bottom:40px}
+.hero h2{font-family:'Zilla Slab',serif;font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:700;line-height:1.15}
+.hero .hl{background:linear-gradient(transparent 55%, var(--mark) 55%)}
+.hero p{max-width:640px;color:var(--ink-soft);margin-top:12px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta-row span{font-family:'JetBrains Mono',monospace;font-size:.7rem;background:#fff;border:1.5px solid var(--line);border-radius:6px;padding:4px 10px}
+/* ---------- Sections ---------- */
+section.topic{margin-bottom:56px;scroll-margin-top:80px;display:none;animation:fade .25s ease}
+section.topic.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){section.topic{animation:none}}
+.hero{display:none}
+.hero.active{display:block}
+nav.side a.tab.current{background:rgba(14,110,110,.14);border-left-color:var(--teal);font-weight:600}
+.crumb{font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.crumb a{color:var(--ink-soft);text-decoration:none}
+.crumb a:hover{color:var(--teal)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;border-top:2px solid var(--line);padding-top:20px}
+.pager button{flex:1;background:#fff;border:2px solid var(--line);border-radius:10px;padding:12px 16px;font:inherit;font-size:.82rem;cursor:pointer;text-align:left;color:var(--ink);transition:border-color .15s}
+.pager button:hover:not(:disabled){border-color:var(--teal)}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager button.next{text-align:right}
+.pager .plabel{display:block;font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:3px}
+.pager .ptitle{font-weight:600}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:26px}
+.home-card{display:block;background:#fff;border:2px solid var(--line);border-left-width:5px;border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink);transition:transform .12s,border-color .12s}
+.home-card:hover{transform:translateY(-2px)}
+.home-card .hc-grp{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.home-card .hc-title{font-family:'Zilla Slab',serif;font-weight:600;font-size:1.02rem;margin-top:3px}
+section.topic>h2{
+  font-family:'Zilla Slab',serif;font-size:1.55rem;font-weight:700;
+  display:flex;align-items:center;gap:12px;margin-bottom:6px;
+}
+section.topic>h2 .chip{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+section.topic>.sub{color:var(--ink-soft);font-size:.88rem;margin-bottom:20px;max-width:700px}
+.card{
+  background:#fff;border:2px solid var(--line);border-radius:12px;
+  padding:22px 24px;margin-bottom:18px;position:relative;overflow:hidden;
+}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--spine,#0E6E6E)}
+.card h3{font-family:'Zilla Slab',serif;font-size:1.12rem;font-weight:600;margin-bottom:4px}
+.card .lvl{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.card h4{font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin:16px 0 8px}
+.card ul{padding-left:20px;margin-bottom:6px}
+.card li{margin-bottom:5px}
+.card p{margin-bottom:8px}
+.k{background:linear-gradient(transparent 60%, var(--mark) 60%);font-weight:600}
+code{font-family:'JetBrains Mono',monospace;font-size:.83em;background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:10px 0;font-size:.8rem;line-height:1.55}
+pre code{background:none;border:none;color:inherit;padding:0}
+/* ---------- Q&A flashcards ---------- */
+details.qa{
+  border:2px solid var(--line);border-radius:10px;background:#fff;
+  margin-bottom:10px;overflow:hidden;
+}
+details.qa summary{
+  cursor:pointer;list-style:none;padding:13px 16px;font-weight:600;font-size:.92rem;
+  display:flex;gap:10px;align-items:baseline;
+}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::before{
+  content:"Q";font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:600;
+  color:#fff;background:var(--spine,#0E6E6E);border-radius:4px;padding:2px 7px;flex-shrink:0;
+}
+details.qa[open] summary{border-bottom:2px dashed var(--line);background:var(--teal-soft)}
+details.qa .a{padding:14px 16px 16px;font-size:.9rem}
+details.qa .a p{margin-bottom:8px}
+details.qa .a ul{padding-left:20px;margin-bottom:8px}
+details.qa .a li{margin-bottom:4px}
+.qa-note{font-size:.8rem;color:var(--ink-soft);font-style:italic}
+/* honesty / warning callout */
+.callout{
+  border:2px dashed var(--spine-hr);background:#FDF3F4;border-radius:10px;
+  padding:14px 18px;margin:14px 0;font-size:.88rem;
+}
+.callout strong{color:var(--spine-hr)}
+.hidden{display:none !important}
+footer{border-top:2px solid var(--line);padding-top:20px;color:var(--ink-soft);font-size:.8rem;font-family:'JetBrains Mono',monospace}
+/* menu button for mobile */
+.menu-btn{display:none;position:fixed;bottom:18px;right:18px;z-index:70;background:var(--ink);color:#fff;border:none;border-radius:50px;padding:13px 20px;font:600 .85rem 'Inter',sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+/* backdrop shown behind the drawer on mobile */
+.backdrop{display:none;position:fixed;inset:0;background:rgba(20,26,32,.45);z-index:55;opacity:0;transition:opacity .25s}
+.backdrop.show{display:block;opacity:1}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr}
+  nav.side{position:fixed;left:0;top:0;width:min(82vw,300px);height:100dvh;transform:translateX(-100%);transition:transform .25s ease;z-index:60;box-shadow:4px 0 24px rgba(0,0,0,.18)}
+  nav.side.open{transform:translateX(0)}
+  .menu-btn{display:block}
+  main{padding:20px 16px 96px}
+  .searchbar{padding-top:6px}
+  /* body scroll lock while drawer open */
+  body.nav-open{overflow:hidden}
+}
+@media (max-width:560px){
+  body{font-size:15px}
+  main{padding:16px 13px 96px}
+  .hero h2{font-size:1.5rem}
+  .home-grid{grid-template-columns:1fr 1fr;gap:9px}
+  .home-card{padding:12px 13px}
+  section.topic>h2{font-size:1.3rem}
+  .card{padding:18px 16px}
+  .pager{flex-direction:column}
+  .pager button.next{text-align:left}
+  pre{font-size:.74rem;padding:12px 13px}
+  details.qa summary{font-size:.88rem}
+  .menu-btn{bottom:14px;right:14px;padding:12px 18px}
+}
+@media (max-width:380px){
+  .home-grid{grid-template-columns:1fr}
+  .meta-row span{font-size:.64rem}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  nav.side,.backdrop{transition:none}
+}
+summary:focus-visible, input:focus-visible, a:focus-visible, button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="side" id="sideNav">
+  <div class="brand">
+    <h1>Interview Prep<br>Handbook</h1>
+    <p>Priyansh Rana · SDE-1 · 1 YOE<br>Full Stack (React / Node / PG)</p>
+  </div>
+  <a class="tab" href="#home"><span class="dot" style="background:var(--ink)"></span>Start here</a>
+  <div class="grp">Languages &amp; Databases</div>
+  <a class="tab" href="#javascript"><span class="dot" style="background:var(--spine-lang)"></span>JavaScript</a>
+  <a class="tab" href="#typescript"><span class="dot" style="background:var(--spine-lang)"></span>TypeScript</a>
+  <a class="tab" href="#python"><span class="dot" style="background:var(--spine-lang)"></span>Python</a>
+  <a class="tab" href="#sql"><span class="dot" style="background:var(--spine-lang)"></span>SQL</a>
+  <div class="grp">Frontend</div>
+  <a class="tab" href="#react"><span class="dot" style="background:var(--spine-fe)"></span>React.js</a>
+  <a class="tab" href="#react-native"><span class="dot" style="background:var(--spine-fe)"></span>React Native</a>
+  <a class="tab" href="#html-css"><span class="dot" style="background:var(--spine-fe)"></span>HTML5 &amp; CSS3</a>
+  <a class="tab" href="#angular"><span class="dot" style="background:var(--spine-fe)"></span>Angular</a>
+  <div class="grp">Backend &amp; Databases</div>
+  <a class="tab" href="#node"><span class="dot" style="background:var(--spine-be)"></span>Node.js &amp; Express</a>
+  <a class="tab" href="#rest"><span class="dot" style="background:var(--spine-be)"></span>REST APIs &amp; Auth</a>
+  <a class="tab" href="#postgres"><span class="dot" style="background:var(--spine-be)"></span>PostgreSQL &amp; MySQL</a>
+  <a class="tab" href="#mongo"><span class="dot" style="background:var(--spine-be)"></span>MongoDB</a>
+  <a class="tab" href="#clickhouse"><span class="dot" style="background:var(--spine-be)"></span>ClickHouse</a>
+  <div class="grp">DevOps &amp; Tools</div>
+  <a class="tab" href="#git"><span class="dot" style="background:var(--spine-devops)"></span>Git &amp; GitHub</a>
+  <a class="tab" href="#azure"><span class="dot" style="background:var(--spine-devops)"></span>Azure DevOps &amp; CI/CD</a>
+  <a class="tab" href="#kafka"><span class="dot" style="background:var(--spine-devops)"></span>Kafka</a>
+  <a class="tab" href="#postman"><span class="dot" style="background:var(--spine-devops)"></span>Postman &amp; API testing</a>
+  <div class="grp">Core Subjects</div>
+  <a class="tab" href="#dsa"><span class="dot" style="background:var(--spine-core)"></span>DSA — patterns &amp; problems</a>
+  <a class="tab" href="#dbms"><span class="dot" style="background:var(--spine-core)"></span>DBMS</a>
+  <a class="tab" href="#system-design"><span class="dot" style="background:var(--spine-core)"></span>System Design</a>
+  <div class="grp">The Human Round</div>
+  <a class="tab" href="#projects"><span class="dot" style="background:var(--spine-hr)"></span>Project stories (STAR)</a>
+  <a class="tab" href="#behavioral"><span class="dot" style="background:var(--spine-hr)"></span>Behavioral &amp; HR</a>
+</nav>
+<main>
+<div class="searchbar"><input id="search" type="search" placeholder="Filter questions &amp; topics… e.g. 'event loop', 'index', 'joins'" aria-label="Filter content"></div>
+
+<div class="hero" id="home">
+  <h2>Everything a <span class="hl">1-year full-stack dev</span> should be able to answer.</h2>
+  <p>Concept refreshers first, then real interview questions with answers you can say out loud. Depth is calibrated to SDE-1/SDE-2 screens — you're expected to be solid on fundamentals, honest about limits, and great at explaining your own projects. Pick a topic to open it as its own page, or use the search box to jump straight to a question.</p>
+  <div class="meta-row">
+    <span>React · TS · Node · PostgreSQL</span><span>ClickHouse · Kafka</span><span>DSA · DBMS · System Design</span><span>STAR stories included</span>
+  </div>
+  <div class="home-grid">
+    <a class="home-card" href="#javascript" style="border-left-color:var(--spine-lang)"><span class="hc-grp">Languages</span><span class="hc-title">JavaScript</span></a>
+    <a class="home-card" href="#typescript" style="border-left-color:var(--spine-lang)"><span class="hc-grp">Languages</span><span class="hc-title">TypeScript</span></a>
+    <a class="home-card" href="#python" style="border-left-color:var(--spine-lang)"><span class="hc-grp">Languages</span><span class="hc-title">Python</span></a>
+    <a class="home-card" href="#sql" style="border-left-color:var(--spine-lang)"><span class="hc-grp">Languages</span><span class="hc-title">SQL</span></a>
+    <a class="home-card" href="#react" style="border-left-color:var(--spine-fe)"><span class="hc-grp">Frontend</span><span class="hc-title">React.js</span></a>
+    <a class="home-card" href="#react-native" style="border-left-color:var(--spine-fe)"><span class="hc-grp">Frontend</span><span class="hc-title">React Native</span></a>
+    <a class="home-card" href="#html-css" style="border-left-color:var(--spine-fe)"><span class="hc-grp">Frontend</span><span class="hc-title">HTML5 &amp; CSS3</span></a>
+    <a class="home-card" href="#angular" style="border-left-color:var(--spine-fe)"><span class="hc-grp">Frontend</span><span class="hc-title">Angular</span></a>
+    <a class="home-card" href="#node" style="border-left-color:var(--spine-be)"><span class="hc-grp">Backend</span><span class="hc-title">Node.js &amp; Express</span></a>
+    <a class="home-card" href="#rest" style="border-left-color:var(--spine-be)"><span class="hc-grp">Backend</span><span class="hc-title">REST &amp; Auth</span></a>
+    <a class="home-card" href="#postgres" style="border-left-color:var(--spine-be)"><span class="hc-grp">Backend</span><span class="hc-title">PostgreSQL &amp; MySQL</span></a>
+    <a class="home-card" href="#mongo" style="border-left-color:var(--spine-be)"><span class="hc-grp">Backend</span><span class="hc-title">MongoDB</span></a>
+    <a class="home-card" href="#clickhouse" style="border-left-color:var(--spine-be)"><span class="hc-grp">Backend</span><span class="hc-title">ClickHouse</span></a>
+    <a class="home-card" href="#git" style="border-left-color:var(--spine-devops)"><span class="hc-grp">DevOps</span><span class="hc-title">Git &amp; GitHub</span></a>
+    <a class="home-card" href="#azure" style="border-left-color:var(--spine-devops)"><span class="hc-grp">DevOps</span><span class="hc-title">Azure &amp; CI/CD</span></a>
+    <a class="home-card" href="#kafka" style="border-left-color:var(--spine-devops)"><span class="hc-grp">DevOps</span><span class="hc-title">Kafka</span></a>
+    <a class="home-card" href="#postman" style="border-left-color:var(--spine-devops)"><span class="hc-grp">DevOps</span><span class="hc-title">Postman</span></a>
+    <a class="home-card" href="#dsa" style="border-left-color:var(--spine-core)"><span class="hc-grp">Core</span><span class="hc-title">DSA patterns</span></a>
+    <a class="home-card" href="#dbms" style="border-left-color:var(--spine-core)"><span class="hc-grp">Core</span><span class="hc-title">DBMS</span></a>
+    <a class="home-card" href="#system-design" style="border-left-color:var(--spine-core)"><span class="hc-grp">Core</span><span class="hc-title">System Design</span></a>
+    <a class="home-card" href="#projects" style="border-left-color:var(--spine-hr)"><span class="hc-grp">Human round</span><span class="hc-title">Project stories</span></a>
+    <a class="home-card" href="#behavioral" style="border-left-color:var(--spine-hr)"><span class="hc-grp">Human round</span><span class="hc-title">Behavioral &amp; HR</span></a>
+  </div>
+</div>
+<!-- ================= JAVASCRIPT ================= -->
+<section class="topic" id="javascript" style="--spine:var(--spine-lang)">
+<h2><span class="chip" style="background:var(--spine-lang)"></span>JavaScript</h2>
+<p class="sub">The highest-hit-rate topic for a React/Node dev. Interviewers at your level probe: event loop, closures, <code>this</code>, promises, and array methods.</p>
+
+<div class="card" style="--spine:var(--spine-lang)">
+<h3>Core concepts you must own</h3>
+<p class="lvl">Expected depth: strong</p>
+<h4>Execution model</h4>
+<ul>
+<li><span class="k">Single-threaded + event loop</span>: JS runs one call stack. Async work (timers, I/O, fetch) is handed to the environment (browser/libuv), and callbacks return via queues.</li>
+<li><span class="k">Microtasks vs macrotasks</span>: Promise callbacks (microtasks) run before <code>setTimeout</code> callbacks (macrotasks) after each stack unwind. Classic output-prediction question.</li>
+<li><span class="k">Hoisting</span>: <code>var</code> declarations and function declarations move to the top of scope. <code>let/const</code> are hoisted too but live in the <em>temporal dead zone</em> — accessing them before declaration throws.</li>
+</ul>
+<pre><code>console.log(1);
+setTimeout(() => console.log(2), 0);
+Promise.resolve().then(() => console.log(3));
+console.log(4);
+// Output: 1 4 3 2  (sync → microtask → macrotask)</code></pre>
+<h4>Scope, closures, this</h4>
+<ul>
+<li><span class="k">Closure</span>: a function that remembers variables from the scope where it was created, even after that scope has finished. Powers debounce, memoization, private state, React hooks.</li>
+<li><span class="k">this</span> depends on the <em>call site</em>: method call → the object; plain call → undefined (strict); <code>new</code> → the new instance; arrow functions → inherit <code>this</code> lexically (no own <code>this</code>).</li>
+<li><code>call/apply/bind</code> set <code>this</code> explicitly; <code>bind</code> returns a new function.</li>
+</ul>
+<h4>Values &amp; equality</h4>
+<ul>
+<li><code>==</code> coerces types, <code>===</code> doesn't. Always use <code>===</code>; know the weird cases (<code>null == undefined</code> is true, <code>NaN === NaN</code> is false).</li>
+<li>Primitives copied by value; objects/arrays by reference. <span class="k">Shallow copy</span> (<code>{...obj}</code>, <code>Array.slice</code>) copies one level; nested objects still shared. Deep copy: <code>structuredClone(obj)</code>.</li>
+</ul>
+<h4>Async</h4>
+<ul>
+<li>Callback → Promise → <code>async/await</code> evolution. <code>async</code> functions always return a Promise; <code>await</code> pauses only that function, not the thread.</li>
+<li><code>Promise.all</code> (fail-fast, parallel), <code>Promise.allSettled</code> (never rejects), <code>Promise.race</code> (first to settle). Use <code>all</code> for independent parallel API calls — you likely did this in SMRITI dashboards.</li>
+</ul>
+<h4>Everyday toolkit</h4>
+<ul>
+<li>Array methods: <code>map/filter/reduce/find/some/every/flat</code>. Be able to write a <code>reduce</code> that groups objects by key on a whiteboard.</li>
+<li>ES6+: destructuring, spread/rest, template literals, optional chaining <code>?.</code>, nullish coalescing <code>??</code>, modules (<code>import/export</code>).</li>
+<li><span class="k">Debounce vs throttle</span>: debounce = run after user stops (search box); throttle = run at most every N ms (scroll handler).</li>
+</ul>
+</div>
+
+<div class="card" style="--spine:var(--spine-lang)">
+<h3>Interview questions</h3>
+<p class="lvl">Say the answers out loud — that's the practice that matters</p>
+
+<details class="qa"><summary>Explain the event loop like I'm a junior on your team.</summary><div class="a">
+<p>JavaScript has one call stack, so it can only do one thing at a time. When we do something slow — a timer, a network call — the runtime hands it to the environment and keeps going. When it finishes, its callback is put in a queue. The event loop's job is simple: whenever the stack is empty, take the next callback from the queue and run it. Promises get priority via the microtask queue, which drains completely before any timer callback runs. That's why <code>Promise.then</code> logs before <code>setTimeout(…, 0)</code>.</p>
+</div></details>
+
+<details class="qa"><summary>What is a closure? Give a real example from your work.</summary><div class="a">
+<p>A closure is a function bundled with the variables from where it was defined. Even after the outer function returns, the inner one keeps access.</p>
+<pre><code>function makeCounter() {
+  let count = 0;
+  return () => ++count;   // closes over count
+}</code></pre>
+<p><span class="qa-note">Real example:</span> "In our dashboards I wrote a debounced search — the debounce wrapper is a closure that holds the timer id between keystrokes. React hooks also rely on closures; stale-closure bugs in <code>useEffect</code> are how I really learned them."</p>
+</div></details>
+
+<details class="qa"><summary>var vs let vs const?</summary><div class="a">
+<ul>
+<li><code>var</code>: function-scoped, hoisted &amp; initialized to <code>undefined</code>, re-declarable. Avoid.</li>
+<li><code>let</code>: block-scoped, TDZ before declaration, reassignable.</li>
+<li><code>const</code>: block-scoped, must initialize, binding can't be reassigned — but object contents can still mutate.</li>
+</ul>
+</div></details>
+
+<details class="qa"><summary>How do arrow functions differ from regular functions?</summary><div class="a">
+<p>Arrows have no own <code>this</code>, <code>arguments</code>, or <code>prototype</code>, and can't be used with <code>new</code>. They capture <code>this</code> from the surrounding scope — which is exactly why they're convenient for callbacks and class methods in React, and wrong for object methods that need dynamic <code>this</code>.</p>
+</div></details>
+
+<details class="qa"><summary>What happens when you await inside a loop? How do you parallelize?</summary><div class="a">
+<p><code>for (const x of xs) await f(x)</code> runs sequentially — each call waits for the previous. If the calls are independent, fire them together:</p>
+<pre><code>const results = await Promise.all(xs.map(f));</code></pre>
+<p>Sequential is right when order or rate-limiting matters; parallel when they're independent. Mentioning that trade-off is what gets you the follow-up nod.</p>
+</div></details>
+
+<details class="qa"><summary>Explain prototypal inheritance in one minute.</summary><div class="a">
+<p>Every object has a hidden link to a prototype object. When you read a property that the object doesn't have, JS walks up this prototype chain until it finds it or hits <code>null</code>. <code>class</code> syntax is sugar over this: methods live on <code>ClassName.prototype</code>, and instances link to it. <code>Object.create(proto)</code> makes an object with a chosen prototype directly.</p>
+</div></details>
+
+<details class="qa"><summary>Write debounce.</summary><div class="a">
+<pre><code>function debounce(fn, delay) {
+  let timer;
+  return function (...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), delay);
+  };
+}</code></pre>
+<p>Points they look for: clearing the previous timer, spreading args, preserving <code>this</code>.</p>
+</div></details>
+
+<details class="qa"><summary>What are memory leaks in JS apps and how have you avoided them?</summary><div class="a">
+<p>Common ones: forgotten timers/intervals, event listeners never removed, growing caches/maps, and closures holding big objects. In React the practical habit is the <code>useEffect</code> cleanup — return a function that clears intervals, aborts fetches (<code>AbortController</code>), and unsubscribes listeners on unmount.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ================= TYPESCRIPT ================= -->
+<section class="topic" id="typescript" style="--spine:var(--spine-lang)">
+<h2><span class="chip" style="background:var(--spine-lang)"></span>TypeScript</h2>
+<p class="sub">You use TS daily in SMRITI &amp; DAMRF — interviewers will expect fluency in types for props, API responses, and generics at a working level.</p>
+
+<div class="card" style="--spine:var(--spine-lang)">
+<h3>Core concepts you must own</h3>
+<p class="lvl">Expected depth: strong (daily driver)</p>
+<ul>
+<li><span class="k">Structural typing</span>: compatibility is by shape, not by name. Any object with the right properties fits the type.</li>
+<li><span class="k">type vs interface</span>: both describe shapes. <code>interface</code> can be extended and merged (good for public/object contracts); <code>type</code> handles unions, intersections, primitives, tuples. Team convention usually decides — say that.</li>
+<li><span class="k">Unions &amp; narrowing</span>: <code>string | number</code>, narrowed with <code>typeof</code>, <code>in</code>, equality checks, or discriminated unions (a common <code>kind</code> field) — the idiomatic way to model API states: <code>{status:'loading'} | {status:'success', data} | {status:'error', message}</code>.</li>
+<li><span class="k">Generics</span>: type parameters for reusable code — <code>function first&lt;T&gt;(arr: T[]): T | undefined</code>. You've effectively used them with <code>useState&lt;T&gt;</code>, Axios responses, and custom hooks.</li>
+<li><span class="k">any vs unknown</span>: <code>any</code> opts out of checking (contagious, avoid); <code>unknown</code> is the safe top type — you must narrow before use. Prefer <code>unknown</code> at boundaries like API responses.</li>
+<li><span class="k">Utility types</span>: <code>Partial</code>, <code>Pick</code>, <code>Omit</code>, <code>Record&lt;K,V&gt;</code>, <code>ReturnType</code>, <code>Readonly</code>. Real use: <code>Omit&lt;User,'password'&gt;</code> for a safe API response type.</li>
+<li><code>enum</code> vs union of string literals — many teams prefer <code>type Role = 'admin' | 'viewer'</code> for zero runtime cost.</li>
+<li>Type assertions (<code>as</code>) are a promise to the compiler, not a conversion — use sparingly; <code>satisfies</code> checks without widening.</li>
+<li>TS is erased at runtime — no runtime validation. For untrusted input you still validate (zod/manual). Good senior-sounding point.</li>
+</ul>
+</div>
+
+<div class="card" style="--spine:var(--spine-lang)">
+<h3>Interview questions</h3>
+<p class="lvl">Q&amp;A</p>
+
+<details class="qa"><summary>Why TypeScript over JavaScript — beyond "it catches errors"?</summary><div class="a">
+<p>Three concrete wins: (1) contracts between layers — my API response types and component props are self-documenting, so backend changes surface as compile errors instead of runtime crashes; (2) refactoring safety — rename a field and the compiler finds every usage across the codebase; (3) editor intelligence — autocomplete on deeply nested data. On a multi-tenant analytics platform with many report shapes, that's the difference between confident and fearful changes.</p>
+</div></details>
+
+<details class="qa"><summary>interface vs type — when do you use which?</summary><div class="a">
+<p>For object shapes, they're mostly interchangeable. I use <code>interface</code> for public contracts and things meant to be extended (props, API models), and <code>type</code> whenever I need unions, intersections, mapped or conditional types. Interfaces also support declaration merging, which matters when augmenting library types. The honest answer interviewers like: "consistency within the team matters more than the choice."</p>
+</div></details>
+
+<details class="qa"><summary>Explain generics with an example you actually wrote.</summary><div class="a">
+<pre><code>async function fetchApi&lt;T&gt;(url: string): Promise&lt;T&gt; {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(res.statusText);
+  return res.json() as Promise&lt;T&gt;;
+}
+const users = await fetchApi&lt;User[]&gt;('/api/users');</code></pre>
+<p>One wrapper, typed results everywhere. Follow-up point: <code>res.json()</code> is really <code>any</code>, so for critical paths you validate the shape at runtime too.</p>
+</div></details>
+
+<details class="qa"><summary>What is a discriminated union and why is it useful in React?</summary><div class="a">
+<p>A union where each member carries a literal tag field. Switching on the tag narrows the type, and the compiler ensures you handled every case:</p>
+<pre><code>type FetchState&lt;T&gt; =
+  | { status: 'idle' }
+  | { status: 'loading' }
+  | { status: 'success'; data: T }
+  | { status: 'error';   error: string };</code></pre>
+<p>It makes illegal states unrepresentable — you can't have <code>data</code> without <code>status:'success'</code>. Perfect for dashboard loading states.</p>
+</div></details>
+
+<details class="qa"><summary>unknown vs any?</summary><div class="a">
+<p><code>any</code> disables checking and spreads through code. <code>unknown</code> accepts anything but lets you do nothing with it until you narrow — so the check is enforced at the point of use. Rule of thumb: <code>unknown</code> at input boundaries, never <code>any</code> in new code.</p>
+</div></details>
+
+<details class="qa"><summary>What do Partial, Pick, Omit do? Give a real case.</summary><div class="a">
+<p><code>Partial&lt;T&gt;</code> makes all fields optional — ideal for PATCH update payloads. <code>Pick&lt;T,K&gt;</code> selects fields, <code>Omit&lt;T,K&gt;</code> removes them — e.g. <code>Omit&lt;User,'passwordHash'&gt;</code> as the public user type so sensitive fields can't leak by construction.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ================= PYTHON ================= -->
+<section class="topic" id="python" style="--spine:var(--spine-lang)">
+<h2><span class="chip" style="background:var(--spine-lang)"></span>Python</h2>
+<p class="sub">You've used Python for utility reporting apps (NiceGUI + ClickHouse). Position it as your scripting/tooling language, not your primary — and know these fundamentals cold.</p>
+
+<div class="card" style="--spine:var(--spine-lang)">
+<h3>Core concepts you must own</h3>
+<p class="lvl">Expected depth: working knowledge</p>
+<ul>
+<li><span class="k">Data structures</span>: list (mutable, ordered), tuple (immutable), dict (hash map, insertion-ordered since 3.7), set (unique, O(1) membership). Know when each is right.</li>
+<li><span class="k">Comprehensions</span>: <code>[x*x for x in nums if x % 2 == 0]</code> — also dict/set comprehensions and generator expressions <code>(x*x for x in nums)</code> for lazy evaluation.</li>
+<li><span class="k">Mutability gotchas</span>: default mutable argument (<code>def f(x, acc=[])</code>) is shared across calls — use <code>None</code> sentinel. Assignment never copies; <code>copy.deepcopy</code> for nested.</li>
+<li><span class="k">*args / **kwargs</span>: collect positional/keyword arguments; unpacking with <code>*</code>/<code>**</code> at call sites.</li>
+<li><span class="k">Generators &amp; yield</span>: functions that produce values lazily, keeping state between calls — memory-efficient for streaming rows from a DB (relevant to your report exports).</li>
+<li><span class="k">Decorators</span>: functions wrapping functions — <code>@app.get(...)</code> in web frameworks, <code>@lru_cache</code> for memoization. Be able to sketch a timing decorator.</li>
+<li><span class="k">GIL</span>: one thread executes Python bytecode at a time → threads help I/O-bound work, not CPU-bound; use multiprocessing for CPU parallelism.</li>
+<li>Context managers: <code>with open(...) as f</code> guarantees cleanup — same idea as try/finally.</li>
+<li><code>is</code> vs <code>==</code>: identity vs value equality.</li>
+</ul>
+</div>
+
+<div class="card" style="--spine:var(--spine-lang)">
+<h3>Interview questions</h3>
+<p class="lvl">Q&amp;A</p>
+
+<details class="qa"><summary>List vs tuple — and when did you actually choose a tuple?</summary><div class="a">
+<p>Lists are mutable and for homogeneous growing collections; tuples are immutable, hashable (usable as dict keys), and signal fixed structure. Real case: composite keys like <code>(zone, circle, division)</code> when grouping utility report rows in a dict — a tuple key made hierarchical grouping trivial.</p>
+</div></details>
+
+<details class="qa"><summary>Explain the mutable default argument bug.</summary><div class="a">
+<pre><code>def add(item, bucket=[]):   # bucket created ONCE at def time
+    bucket.append(item)
+    return bucket
+add(1); add(2)   # [1, 2] — shared!</code></pre>
+<p>Fix: default to <code>None</code>, create inside: <code>bucket = [] if bucket is None else bucket</code>.</p>
+</div></details>
+
+<details class="qa"><summary>What are generators and why use them?</summary><div class="a">
+<p>Functions with <code>yield</code> that return an iterator producing values on demand — state is paused between calls. Use for large/streaming data: reading a million DB rows for an Excel export one chunk at a time instead of loading everything into memory. <code>range</code>, file objects, and generator expressions all follow this model.</p>
+</div></details>
+
+<details class="qa"><summary>Write a decorator that times a function.</summary><div class="a">
+<pre><code>import time, functools
+def timed(fn):
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        t0 = time.perf_counter()
+        result = fn(*args, **kwargs)
+        print(f"{fn.__name__}: {time.perf_counter()-t0:.3f}s")
+        return result
+    return wrapper</code></pre>
+<p>Mention <code>functools.wraps</code> — preserving the wrapped function's name/docstring is the detail that shows you've written real decorators.</p>
+</div></details>
+
+<details class="qa"><summary>What is the GIL and what does it mean for your code?</summary><div class="a">
+<p>The Global Interpreter Lock lets only one thread run Python bytecode at once. Practical rule: threads are fine for I/O-bound work (API calls, DB queries — the lock is released while waiting); for CPU-bound work you need <code>multiprocessing</code> or native libraries (NumPy releases the GIL internally). My reporting apps were I/O-bound on ClickHouse queries, so async/threads were the right tool.</p>
+</div></details>
+
+<details class="qa"><summary>How does Python's dict work under the hood?</summary><div class="a">
+<p>Hash table: key is hashed, mapped to a slot, collisions resolved by open addressing. Average O(1) get/set. Keys must be hashable (immutable). Since 3.7 insertion order is preserved. Load factor growth triggers resizing — that's why iteration while inserting is a bad idea.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ================= SQL ================= -->
+<section class="topic" id="sql" style="--spine:var(--spine-lang)">
+<h2><span class="chip" style="background:var(--spine-lang)"></span>SQL</h2>
+<p class="sub">Between PostgreSQL, MySQL, SQL Server (location hierarchy) and ClickHouse, SQL is genuinely your strength — expect practical query questions.</p>
+
+<div class="card" style="--spine:var(--spine-lang)">
+<h3>Core concepts you must own</h3>
+<p class="lvl">Expected depth: strong</p>
+<h4>Joins — draw them without thinking</h4>
+<ul>
+<li><span class="k">INNER</span>: only matching rows. <span class="k">LEFT</span>: all left rows + matches (NULLs where no match). RIGHT: mirror. FULL: both sides. CROSS: cartesian product.</li>
+<li>Classic trick question: LEFT JOIN then a WHERE on the right table's column silently turns it into an INNER JOIN — move the condition into the ON clause.</li>
+</ul>
+<h4>Aggregation</h4>
+<ul>
+<li><span class="k">WHERE filters rows before grouping; HAVING filters groups after.</span></li>
+<li>Logical order of execution: FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT. Explains why you can't use a SELECT alias in WHERE.</li>
+</ul>
+<h4>Window functions — your differentiator</h4>
+<ul>
+<li><code>ROW_NUMBER / RANK / DENSE_RANK</code>, <code>LAG / LEAD</code> (month-over-month deltas — literally your Contract Demand reports), <code>SUM(...) OVER (PARTITION BY ...)</code> for running totals without collapsing rows.</li>
+</ul>
+<h4>Everything else that comes up</h4>
+<ul>
+<li>Subqueries vs <span class="k">CTEs</span> (<code>WITH</code>) — CTEs for readability and reuse; correlated subqueries run per-row.</li>
+<li><span class="k">Indexes</span>: B-tree default; speed reads, slow writes; composite index column order matters (leftmost prefix); index won't be used if you wrap the column in a function.</li>
+<li><span class="k">Transactions &amp; ACID</span>, isolation levels (see DBMS section).</li>
+<li>NULL logic: <code>NULL = NULL</code> is not true — use <code>IS NULL</code>; aggregates skip NULLs; <code>COALESCE</code> for defaults.</li>
+<li><code>DELETE</code> (row-by-row, logged, WHERE-able) vs <code>TRUNCATE</code> (fast, whole table) vs <code>DROP</code> (removes table).</li>
+</ul>
+</div>
+
+<div class="card" style="--spine:var(--spine-lang)">
+<h3>Interview questions — write these on paper once</h3>
+<p class="lvl">Q&amp;A · classic query round</p>
+
+<details class="qa"><summary>Find the second-highest salary.</summary><div class="a">
+<pre><code>-- Cleanest
+SELECT MAX(salary) FROM emp
+WHERE salary &lt; (SELECT MAX(salary) FROM emp);
+
+-- Window version (handles Nth easily)
+SELECT salary FROM (
+  SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) rk
+  FROM emp
+) t WHERE rk = 2;</code></pre>
+<p>Mention DENSE_RANK vs RANK: ties don't create gaps with DENSE_RANK.</p>
+</div></details>
+
+<details class="qa"><summary>Find duplicate emails / delete duplicates keeping one.</summary><div class="a">
+<pre><code>-- find
+SELECT email, COUNT(*) FROM users
+GROUP BY email HAVING COUNT(*) &gt; 1;
+
+-- delete keeping lowest id (Postgres)
+DELETE FROM users u
+USING users u2
+WHERE u.email = u2.email AND u.id &gt; u2.id;</code></pre>
+</div></details>
+
+<details class="qa"><summary>Department-wise highest-paid employee.</summary><div class="a">
+<pre><code>SELECT * FROM (
+  SELECT e.*, ROW_NUMBER() OVER
+    (PARTITION BY dept_id ORDER BY salary DESC) rn
+  FROM emp e
+) t WHERE rn = 1;</code></pre>
+<p>The PARTITION BY pattern answers a whole family of "top-N per group" questions.</p>
+</div></details>
+
+<details class="qa"><summary>Month-over-month change in consumption per consumer.</summary><div class="a">
+<pre><code>SELECT consumer_id, month,
+       units,
+       units - LAG(units) OVER
+         (PARTITION BY consumer_id ORDER BY month) AS delta
+FROM consumption;</code></pre>
+<p><span class="qa-note">This is your home turf</span> — say you built exactly this kind of paired month-over-month comparison in DVVNL contract-demand reports.</p>
+</div></details>
+
+<details class="qa"><summary>A query is slow. Walk me through how you'd fix it.</summary><div class="a">
+<ul>
+<li>Run <code>EXPLAIN ANALYZE</code> — look for sequential scans on big tables, bad row estimates, nested loops over large sets.</li>
+<li>Check indexes match the WHERE/JOIN/ORDER BY columns (and composite order / leftmost prefix).</li>
+<li>Make predicates sargable — no <code>WHERE DATE(created_at) = …</code>; rewrite as a range.</li>
+<li>Select only needed columns; paginate; consider a keyset (cursor) instead of big OFFSETs.</li>
+<li>If it's aggregation over huge history — precompute (materialized view) or move analytics to a columnar store. <span class="qa-note">Then land your ClickHouse story.</span></li>
+</ul>
+</div></details>
+
+<details class="qa"><summary>UNION vs UNION ALL?</summary><div class="a">
+<p><code>UNION</code> removes duplicates (costs a sort/hash); <code>UNION ALL</code> just concatenates — faster. Default to ALL unless dedup is required.</p>
+</div></details>
+</div>
+</section>
+<!-- ================= REACT ================= -->
+<section class="topic" id="react" style="--spine:var(--spine-fe)">
+<h2><span class="chip" style="background:var(--spine-fe)"></span>React.js</h2>
+<p class="sub">Your primary frontend skill — expect the deepest grilling here. Hooks, rendering behavior, and performance are the three pillars.</p>
+
+<div class="card" style="--spine:var(--spine-fe)">
+<h3>Core concepts you must own</h3>
+<p class="lvl">Expected depth: strongest topic</p>
+<h4>Rendering model</h4>
+<ul>
+<li><span class="k">Virtual DOM &amp; reconciliation</span>: React keeps a lightweight tree, diffs old vs new on state change, and applies minimal real-DOM updates. Diffing assumes: different element types → rebuild subtree; lists compared by <span class="k">key</span>.</li>
+<li><span class="k">Keys</span>: stable identity for list items so React can reorder instead of recreate. Index-as-key breaks when items are inserted/reordered — state gets attached to the wrong row (classic bug with input lists).</li>
+<li>A component re-renders when: its state changes, its parent re-renders, or consumed context changes. Props changing is a consequence of parent re-render, not an independent trigger.</li>
+<li>State updates are batched; <code>setState</code> is asynchronous within an event — use the functional form <code>setCount(c =&gt; c + 1)</code> when depending on previous value.</li>
+</ul>
+<h4>Hooks — know the "why" of each</h4>
+<ul>
+<li><code>useState</code> — local state. <code>useReducer</code> — complex/related state transitions.</li>
+<li><code>useEffect</code> — synchronize with external systems (fetch, subscriptions, DOM). Dependency array controls when; <span class="k">cleanup function</span> runs before re-run and on unmount. Empty array = mount only.</li>
+<li><code>useMemo</code> — cache an expensive computed value. <code>useCallback</code> — cache a function reference (matters when passed to memoized children). Both are optimizations, not correctness tools.</li>
+<li><code>useRef</code> — mutable value that survives renders without causing them; also DOM access.</li>
+<li><code>useContext</code> — read shared values (theme, auth user, tenant). Every consumer re-renders on value change — keep contexts small/split.</li>
+<li><span class="k">Custom hooks</span> — extract reusable stateful logic (<code>useAuth</code>, <code>useDebounce</code>, <code>useFetch</code>). Your strongest "show seniority" card.</li>
+<li>Rules: only call hooks at the top level, only from React functions — because hooks rely on call order.</li>
+</ul>
+<h4>Patterns &amp; ecosystem</h4>
+<ul>
+<li><span class="k">Controlled components</span> (value from state) vs uncontrolled (ref reads DOM). Forms at scale → libraries or reducer patterns.</li>
+<li><span class="k">Lifting state up</span> vs context vs external stores (Redux/Zustand). Answer for your scale: local state first, context for auth/tenant/theme, a store only when cross-cutting state gets heavy.</li>
+<li>Performance: <code>React.memo</code>, stable references, list virtualization for big tables (relevant to reporting dashboards), code splitting with <code>React.lazy</code>/<code>Suspense</code>.</li>
+<li>Error boundaries (class components with <code>componentDidCatch</code>) for graceful failures.</li>
+<li>StrictMode double-invokes renders/effects in dev to expose impure code — not a bug.</li>
+</ul>
+</div>
+
+<div class="card" style="--spine:var(--spine-fe)">
+<h3>Interview questions</h3>
+<p class="lvl">Q&amp;A</p>
+
+<details class="qa"><summary>Walk me through what happens when state changes in React.</summary><div class="a">
+<p>Calling the setter schedules an update. React batches updates in the same event, re-runs the component function to get new JSX, diffs the new virtual tree against the previous one (reconciliation), computes the minimal set of DOM mutations, and commits them. Then effects whose dependencies changed run — after paint for <code>useEffect</code>.</p>
+</div></details>
+
+<details class="qa"><summary>Why shouldn't you use array index as a key?</summary><div class="a">
+<p>Keys are how React matches items across renders. With index keys, inserting or reordering shifts every index, so React thinks item contents changed rather than moved — it mutates the wrong nodes and any internal state (like an input's text) sticks to the position, not the item. Use a stable id. Index is only acceptable for static, never-reordered lists.</p>
+</div></details>
+
+<details class="qa"><summary>useEffect vs useLayoutEffect? And what are common useEffect mistakes?</summary><div class="a">
+<p><code>useEffect</code> runs after paint (async, non-blocking); <code>useLayoutEffect</code> runs synchronously before paint — for measuring/mutating DOM to avoid flicker. Common mistakes: missing dependencies (stale closures), missing cleanup (leaked intervals/subscriptions, setState after unmount), using effects for derived state that should just be computed during render, and fetch race conditions — fix with <code>AbortController</code> or an "ignore stale result" flag in cleanup.</p>
+</div></details>
+
+<details class="qa"><summary>When do useMemo/useCallback actually help — and when are they noise?</summary><div class="a">
+<p>They help when (1) a computation is genuinely expensive, or (2) a reference is passed to a memoized child / used as an effect dependency, where a new reference each render defeats memoization or re-triggers effects. They're noise on cheap computations — the memoization itself has cost. My rule: write it plain, profile with React DevTools, memoize what's measurably re-rendering.</p>
+</div></details>
+
+<details class="qa"><summary>How did you manage state in your projects?</summary><div class="a">
+<p>"Layered. Component state for UI concerns. React Context for auth/session, role, and tenant info — in SMRITI the RBAC context decides which dashboards and actions render for a PVVNL vs DVVNL user. Server data lives close to fetching with custom hooks handling loading/error states. I avoided reaching for Redux because our cross-cutting state was small — I'd introduce a store when multiple distant features need to share mutable state."</p>
+</div></details>
+
+<details class="qa"><summary>How would you optimize a slow dashboard page?</summary><div class="a">
+<ul>
+<li>Measure first — React DevTools Profiler to find which components re-render and why.</li>
+<li>Kill unnecessary re-renders: memoized rows/charts, stable callbacks, split fat contexts.</li>
+<li>Virtualize long tables (render only visible rows) — reporting tables with thousands of rows.</li>
+<li>Paginate/aggregate on the server — don't ship raw rows to the browser.</li>
+<li>Code-split heavy routes/chart libraries with <code>React.lazy</code>.</li>
+<li>Debounce filter inputs so each keystroke doesn't refetch.</li>
+</ul>
+</div></details>
+
+<details class="qa"><summary>Controlled vs uncontrolled components?</summary><div class="a">
+<p>Controlled: React state is the source of truth (<code>value</code> + <code>onChange</code>) — enables validation, conditional logic, resets. Uncontrolled: the DOM holds the value, read via ref — less code, fine for simple forms/file inputs. Big multi-field forms benefit from form libraries to avoid re-rendering everything per keystroke.</p>
+</div></details>
+
+<details class="qa"><summary>What is a custom hook? Give one you wrote.</summary><div class="a">
+<pre><code>function useDebouncedValue&lt;T&gt;(value: T, ms = 400) {
+  const [debounced, setDebounced] = useState(value);
+  useEffect(() =&gt; {
+    const t = setTimeout(() =&gt; setDebounced(value), ms);
+    return () =&gt; clearTimeout(t);
+  }, [value, ms]);
+  return debounced;
+}</code></pre>
+<p>Used for search filters over report data — the API call keys off the debounced value. A custom hook is just a function using hooks whose state is independent per caller; it extracts logic, not state sharing.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ================= REACT NATIVE ================= -->
+<section class="topic" id="react-native" style="--spine:var(--spine-fe)">
+<h2><span class="chip" style="background:var(--spine-fe)"></span>React Native</h2>
+<p class="sub">You shipped a pole-survey app with full API integration — frame RN answers around that and your personal fitness app (Expo, SQLite).</p>
+
+<div class="card" style="--spine:var(--spine-fe)">
+<h3>Core concepts you must own</h3>
+<p class="lvl">Expected depth: working / project-backed</p>
+<ul>
+<li><span class="k">What it is</span>: React paradigm rendering to real native UI components (not a webview). One JS codebase, platform-native look.</li>
+<li><span class="k">Architecture</span>: JS thread runs your React code; native side renders. Classic bridge passed async JSON messages; the New Architecture (JSI + Fabric + TurboModules) allows direct, synchronous JS↔native calls — know the names and the "why" (bridge serialization was a bottleneck for animation-heavy or high-frequency communication).</li>
+<li><span class="k">Web → RN mapping</span>: <code>div→View</code>, <code>span/p→Text</code>, <code>img→Image</code>, lists → <code>FlatList</code> (virtualized — never map a big array of Views). Styling via StyleSheet objects, flexbox default (<code>flexDirection: 'column'</code> by default, unlike web).</li>
+<li><span class="k">Navigation</span>: React Navigation (stack, tab, drawer) — not the DOM/router.</li>
+<li><span class="k">Expo vs bare</span>: Expo = managed tooling, OTA updates, faster start; bare/prebuild when you need custom native modules. You used Expo + expo-sqlite — say why (solo dev speed).</li>
+<li><span class="k">Offline patterns</span>: local store (SQLite/AsyncStorage) as source of truth, background sync queue, conflict strategy — this is your pole-survey/offline-sync story; field connectivity is unreliable, so capture locally and sync when online.</li>
+<li>Performance: FlatList tuning (<code>keyExtractor</code>, <code>getItemLayout</code>), avoid anonymous functions in render for big lists, Hermes engine, image sizing.</li>
+</ul>
+</div>
+
+<div class="card" style="--spine:var(--spine-fe)">
+<h3>Interview questions</h3>
+<p class="lvl">Q&amp;A</p>
+
+<details class="qa"><summary>How is React Native different from React (web)?</summary><div class="a">
+<p>Same component model, state, and hooks — different render target. No DOM: primitives are View/Text/Image rendered as actual native widgets. Styling is a flexbox-based subset without CSS cascade. Navigation, storage, and device APIs are all library/native-module territory. So React knowledge transfers ~80%; the platform layer is what's new.</p>
+</div></details>
+
+<details class="qa"><summary>Why FlatList instead of ScrollView + map?</summary><div class="a">
+<p>ScrollView renders every child immediately — hundreds of items means memory and jank. FlatList virtualizes: it renders only what's near the viewport and recycles rows. For survey lists or workout history, that's the difference between smooth and unusable on low-end Android devices.</p>
+</div></details>
+
+<details class="qa"><summary>How did you handle offline support in your field app?</summary><div class="a">
+<p>"Local-first: every survey entry writes to on-device SQLite immediately, tagged pending. A sync layer watches connectivity and pushes pending records to the REST API in batches, marking them synced on acknowledgment, with retries and server-side idempotency so a re-sent record isn't duplicated. Field workers in areas with patchy networks never lose data — that constraint drove the whole design."</p>
+</div></details>
+
+<details class="qa"><summary>Expo or bare workflow — how do you choose?</summary><div class="a">
+<p>Expo for speed: build service, OTA updates, sensible defaults — right for most app scopes and how I built my fitness app. You move to prebuild/bare when you need a native module Expo doesn't cover or fine-grained native control. Today Expo supports custom native code via config plugins, so the old hard line has blurred — knowing that is a plus point.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ================= HTML CSS ================= -->
+<section class="topic" id="html-css" style="--spine:var(--spine-fe)">
+<h2><span class="chip" style="background:var(--spine-fe)"></span>HTML5 &amp; CSS3</h2>
+<p class="sub">Rarely a deep round on its own, but weak answers here undermine "frontend developer." These come up as rapid-fire warmups.</p>
+
+<div class="card" style="--spine:var(--spine-fe)">
+<h3>Core concepts you must own</h3>
+<p class="lvl">Expected depth: solid fundamentals</p>
+<h4>HTML</h4>
+<ul>
+<li><span class="k">Semantic tags</span> (<code>header/nav/main/section/article/footer</code>) — accessibility, SEO, readability. Screen readers navigate by landmarks.</li>
+<li>Forms &amp; validation attributes (<code>required</code>, <code>pattern</code>, input types), <code>label for</code> association.</li>
+<li><code>defer</code> vs <code>async</code> scripts: defer = download parallel, execute in order after parse; async = execute whenever ready (order not guaranteed).</li>
+<li>Accessibility basics: alt text, focus order, ARIA only when semantics can't do it. Bilingual UIs → <code>lang</code> attribute matters (your Gujarati/Hindi interfaces).</li>
+</ul>
+<h4>CSS</h4>
+<ul>
+<li><span class="k">Box model</span>: content + padding + border + margin; <code>box-sizing: border-box</code> makes width include padding/border.</li>
+<li><span class="k">Specificity</span>: inline &gt; id &gt; class/attr/pseudo-class &gt; element. <code>!important</code> overrides — avoid. Cascade = specificity, then source order.</li>
+<li><span class="k">Flexbox vs Grid</span>: flex = one dimension (row OR column) — toolbars, nav, centering; grid = two dimensions — page layouts, dashboards. Both together is normal.</li>
+<li><span class="k">Positioning</span>: static/relative/absolute (nearest positioned ancestor)/fixed (viewport)/sticky (scroll-toggle between relative and fixed).</li>
+<li>Responsive: mobile-first media queries, relative units (rem/%), <code>minmax()</code>/<code>auto-fit</code> grids, <code>clamp()</code> for fluid type.</li>
+<li>Centering a div (they still ask): <code>display:flex; justify-content:center; align-items:center</code> on the parent — or grid <code>place-items:center</code>.</li>
+</ul>
+</div>
+
+<div class="card" style="--spine:var(--spine-fe)">
+<h3>Interview questions</h3>
+<p class="lvl">Q&amp;A</p>
+<details class="qa"><summary>display: none vs visibility: hidden vs opacity: 0?</summary><div class="a">
+<p><code>display:none</code> removes from layout (no space, no events). <code>visibility:hidden</code> keeps the space, hides it, no events. <code>opacity:0</code> keeps space and still receives events. Only opacity is animatable cheaply.</p>
+</div></details>
+<details class="qa"><summary>Explain specificity with an example conflict you debugged.</summary><div class="a">
+<p>Specificity is scored roughly (inline, ids, classes, elements). A common real bug: a legacy <code>#page .btn</code> rule beating your new <code>.btn-primary</code> — fix by matching specificity or restructuring, not stacking <code>!important</code>. Modern answer bonus: utility-first CSS (Tailwind) largely sidesteps specificity wars, which is partly why teams adopt it.</p>
+</div></details>
+<details class="qa"><summary>When do you pick Grid over Flexbox?</summary><div class="a">
+<p>When the design is two-dimensional — rows AND columns need to align, like a dashboard of cards or a form with aligned label/field columns. Flexbox for one-dimensional flows: navbars, button groups, vertical stacks. In practice: grid for the page skeleton, flex inside components.</p>
+</div></details>
+<details class="qa"><summary>What is the critical rendering path, briefly?</summary><div class="a">
+<p>HTML → DOM; CSS → CSSOM; both → render tree → layout → paint. CSS blocks rendering, JS can block parsing (hence defer/async). Practical levers: minimize render-blocking resources, compress images, code-split JS.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ================= ANGULAR ================= -->
+<section class="topic" id="angular" style="--spine:var(--spine-fe)">
+<h2><span class="chip" style="background:var(--spine-fe)"></span>Angular</h2>
+<p class="sub">On your resume without a project behind it — that's a known flag. Strategy: honest positioning + conceptual fluency, never faked depth.</p>
+
+<div class="callout"><strong>Positioning script:</strong> "My production work is React; I know Angular at a conceptual level — its architecture, DI, and RxJS model — and I can become productive in it quickly because the underlying problems (components, state, data flow) are the same." Saying this <em>before</em> being probed reads as self-aware, not weak. If you can't back even the concepts below, consider dropping Angular from the resume.</div>
+
+<div class="card" style="--spine:var(--spine-fe)">
+<h3>Conceptual minimum (enough to survive a screen)</h3>
+<p class="lvl">Expected depth: conversational</p>
+<ul>
+<li><span class="k">Full framework vs library</span>: Angular ships opinionated everything — router, HTTP client, forms, DI, testing — vs React's bring-your-own ecosystem.</li>
+<li><span class="k">Building blocks</span>: components (TS class + HTML template + styles), modules (NgModule; standalone components since v14+ reduce module boilerplate), services.</li>
+<li><span class="k">Dependency Injection</span>: services declared injectable, constructor-injected — Angular's signature pattern for sharing logic/state.</li>
+<li><span class="k">Data binding</span>: interpolation <code>{{ }}</code>, property <code>[ ]</code>, event <code>( )</code>, two-way <code>[( ngModel )]</code>.</li>
+<li><span class="k">Directives</span>: structural (<code>*ngIf</code>, <code>*ngFor</code>) change the DOM; attribute directives change appearance/behavior. Pipes format values (<code>| date</code>).</li>
+<li><span class="k">RxJS</span>: HTTP returns Observables — lazy, cancellable, multi-value streams vs Promises (eager, single value). Operators like <code>map</code>, <code>switchMap</code>, <code>debounceTime</code>.</li>
+<li>Lifecycle: <code>ngOnInit</code> (init logic), <code>ngOnDestroy</code> (unsubscribe/cleanup) — parallels React mount/unmount.</li>
+<li>Change detection: zone-based tree checks; <code>OnPush</code> strategy ≈ React.memo mindset. Signals (v16+) are the newer fine-grained reactivity model.</li>
+</ul>
+<details class="qa"><summary>Likely question: "You list Angular — compare it with React."</summary><div class="a">
+<p>"React is a rendering library with one-way data flow where I compose my own stack; Angular is a batteries-included framework with DI, two-way binding via ngModel, and RxJS streams at the core. React re-renders from state changes and reconciles a virtual DOM; Angular runs change detection over component trees, optimized with OnPush or Signals. I've shipped production React; my Angular is conceptual — I understand its architecture and could ramp quickly."</p>
+</div></details>
+</div>
+</section>
+<!-- ================= NODE / EXPRESS ================= -->
+<section class="topic" id="node" style="--spine:var(--spine-be)">
+<h2><span class="chip" style="background:var(--spine-be)"></span>Node.js &amp; Express.js</h2>
+<p class="sub">Your backend backbone. The event loop question WILL come again here, from the server side.</p>
+
+<div class="card" style="--spine:var(--spine-be)">
+<h3>Core concepts you must own</h3>
+<p class="lvl">Expected depth: strong</p>
+<h4>Node runtime</h4>
+<ul>
+<li><span class="k">Why Node</span>: single-threaded event loop + non-blocking I/O = one process handles thousands of concurrent connections while they wait on DB/network. Great for I/O-heavy APIs (your world); wrong for CPU-heavy work, which blocks the loop.</li>
+<li><span class="k">libuv</span> provides the event loop and a small thread pool (default 4) for filesystem/crypto/DNS work.</li>
+<li>Event loop phases (know the headline order): timers → pending callbacks → poll (I/O) → check (<code>setImmediate</code>) → close. <code>process.nextTick</code> and Promise microtasks run between phases, before everything.</li>
+<li><span class="k">Blocking the loop</span>: a synchronous heavy computation freezes every request. Fixes: worker_threads, breaking work into chunks, or offloading (queue + separate service — your Kafka/OCR pipeline is exactly this pattern).</li>
+<li>Scaling one machine: <code>cluster</code> / PM2 run one process per core behind a shared port.</li>
+<li>CommonJS <code>require</code> vs ES Modules <code>import</code>: ESM is static (tree-shakable, async-loaded), CJS dynamic. Know which your project used.</li>
+<li><span class="k">Streams</span>: process data in chunks (file uploads, large exports) instead of buffering whole payloads in memory — pairs with your Excel/PDF report exports.</li>
+</ul>
+<h4>Express</h4>
+<ul>
+<li><span class="k">Middleware pipeline</span>: <code>(req, res, next)</code> functions run in registration order; each either responds or calls <code>next()</code>. Auth, logging, validation, parsing are all middleware.</li>
+<li><span class="k">Error handling</span>: 4-arg middleware <code>(err, req, res, next)</code> registered last; async route errors must be caught and passed to <code>next(err)</code> (Express 5 handles rejected promises natively).</li>
+<li>Routing: routers per resource (<code>/api/consumers</code>, <code>/api/reports</code>), route params vs query params.</li>
+<li>Security hygiene: <code>helmet</code> headers, CORS configuration, rate limiting, input validation, never leaking stack traces in prod.</li>
+</ul>
+<pre><code>// Auth middleware shape you should be able to write cold
+function auth(requiredRole) {
+  return (req, res, next) => {
+    const token = req.headers.authorization?.split(' ')[1];
+    if (!token) return res.status(401).json({ error: 'No token' });
+    try {
+      const payload = jwt.verify(token, process.env.JWT_SECRET);
+      if (requiredRole && payload.role !== requiredRole)
+        return res.status(403).json({ error: 'Forbidden' });
+      req.user = payload;
+      next();
+    } catch { res.status(401).json({ error: 'Invalid token' }); }
+  };
+}</code></pre>
+</div>
+
+<div class="card" style="--spine:var(--spine-be)">
+<h3>Interview questions</h3>
+<p class="lvl">Q&amp;A</p>
+
+<details class="qa"><summary>Node is single-threaded — how does it handle 1000 concurrent requests?</summary><div class="a">
+<p>Because those requests mostly wait. When a request hits a DB query, Node registers a callback and moves to the next request — the waiting happens in the OS/network, not in JS. When results arrive, callbacks run one at a time on the loop. So one thread interleaves thousands of I/O-bound requests. The caveat that shows depth: this collapses if any handler does heavy synchronous CPU work — that blocks everyone, which is why CPU jobs go to workers or a queue.</p>
+</div></details>
+
+<details class="qa"><summary>What's middleware? Describe a chain from your project.</summary><div class="a">
+<p>"A request in SMRITI flows through: CORS → JSON body parser → request logger → JWT auth (attaches <code>req.user</code>) → role check for the route (RBAC — e.g., report-download endpoints need specific roles) → controller → and any thrown error falls through to a central error middleware that logs and returns a clean JSON error. Each piece is independent and testable."</p>
+</div></details>
+
+<details class="qa"><summary>process.nextTick vs setImmediate vs setTimeout(0)?</summary><div class="a">
+<p><code>process.nextTick</code>: runs before anything else continues — highest priority, can starve the loop if abused. Promise microtasks: right after nextTick. <code>setTimeout(0)</code>: timers phase, next loop iteration. <code>setImmediate</code>: check phase, after poll — "after I/O". Practical rule: prefer <code>setImmediate</code> for deferring work.</p>
+</div></details>
+
+<details class="qa"><summary>How do you handle errors in an Express app properly?</summary><div class="a">
+<ul>
+<li>Central 4-arg error middleware — single place for logging + response shaping.</li>
+<li>Async handlers wrapped (or a helper) so rejections reach <code>next(err)</code>.</li>
+<li>Operational errors (bad input → 400, missing → 404) vs programmer errors (bugs → 500, log loudly).</li>
+<li>Consistent error JSON shape so the React side can handle uniformly.</li>
+<li>Process-level nets: <code>unhandledRejection</code>/<code>uncaughtException</code> → log, then restart via PM2 rather than continuing in unknown state.</li>
+</ul>
+</div></details>
+
+<details class="qa"><summary>How would you scale a Node/Express API?</summary><div class="a">
+<p>In order: measure and fix the hot path (usually DB — indexes, N+1s, pooling) → add caching where reads repeat → cluster/PM2 to use all cores → horizontal scaling behind a load balancer, which requires stateless services (JWT not in-memory sessions) → move heavy/slow work to async processing via a queue. I'd cite our OCR flow: uploads acknowledged fast, processing decoupled through Kafka.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ================= REST ================= -->
+<section class="topic" id="rest" style="--spine:var(--spine-be)">
+<h2><span class="chip" style="background:var(--spine-be)"></span>REST APIs &amp; Authentication</h2>
+<p class="sub">You designed and consumed these across every project — the auth questions especially, since RBAC is your headline claim.</p>
+
+<div class="card" style="--spine:var(--spine-be)">
+<h3>Core concepts you must own</h3>
+<p class="lvl">Expected depth: strong</p>
+<h4>REST design</h4>
+<ul>
+<li>Resources as nouns (<code>/consumers/42/bills</code>), methods as verbs: GET (read), POST (create), PUT (replace), PATCH (partial update), DELETE.</li>
+<li><span class="k">Idempotency</span>: GET/PUT/DELETE — same call repeated, same result; POST is not. Matters for retries (your offline sync!).</li>
+<li><span class="k">Status codes</span>: 200 OK · 201 Created · 204 No Content · 400 Bad Request · 401 Unauthenticated · 403 Forbidden (authenticated, not allowed — the RBAC code) · 404 · 409 Conflict · 422 validation · 429 rate limited · 500 · 503.</li>
+<li>Statelessness: each request carries what's needed (token) — enables horizontal scaling.</li>
+<li>Versioning (<code>/api/v1</code>), pagination (offset vs <span class="k">cursor/keyset</span> — cursor for large/live datasets), filtering &amp; sorting via query params.</li>
+</ul>
+<h4>Auth — your RBAC story lives here</h4>
+<ul>
+<li><span class="k">Session vs JWT</span>: sessions = server stores state, cookie holds id — easy revocation, needs sticky/shared store. JWT = signed, self-contained claims — stateless and scalable, but revocation is hard → short expiry + refresh tokens.</li>
+<li><span class="k">JWT anatomy</span>: header.payload.signature — signed (tamper-proof), NOT encrypted (readable — no secrets in payload).</li>
+<li><span class="k">Access + refresh pattern</span>: short-lived access token (~15m) + longer refresh token (httpOnly cookie) to mint new ones; refresh rotation limits stolen-token damage.</li>
+<li><span class="k">AuthN vs AuthZ</span>: who you are vs what you may do. RBAC = roles → permissions, enforced server-side in middleware; UI hiding is UX, not security — say this line, it's the one that proves you get it.</li>
+<li>Storage trade-off: localStorage (XSS-readable) vs httpOnly cookie (XSS-safe, needs CSRF protection).</li>
+<li>Web security basics: XSS (escape output, CSP), CSRF (SameSite cookies, tokens), SQL injection (parameterized queries — you did this in report apps), HTTPS everywhere, rate limiting login.</li>
+</ul>
+</div>
+
+<div class="card" style="--spine:var(--spine-be)">
+<h3>Interview questions</h3>
+<p class="lvl">Q&amp;A</p>
+
+<details class="qa"><summary>Design the API for a reporting module. Walk me through it.</summary><div class="a">
+<p>"Resource-oriented: <code>GET /api/v1/reports/contract-demand?zone=Z&amp;month=2026-05&amp;page=…</code>. Auth middleware validates JWT, RBAC middleware checks the role can access that discom's data — tenant scoping enforced in the query itself, not just the UI. Responses paginated with cursor tokens because the underlying data is large. Heavy exports (Excel/PDF) run async: POST returns 202 + job id, client polls or gets notified. Consistent error envelope, versioned path so mobile clients don't break."</p>
+</div></details>
+
+<details class="qa"><summary>401 vs 403?</summary><div class="a">
+<p>401: we don't know who you are — missing/invalid/expired credentials, fix by authenticating. 403: we know exactly who you are, and you're not allowed — an RBAC denial. In my middleware, token failures return 401, role failures 403.</p>
+</div></details>
+
+<details class="qa"><summary>How does JWT auth work end-to-end in your app?</summary><div class="a">
+<p>Login validates credentials against hashed passwords (bcrypt), issues a signed access token carrying user id, role, and tenant, plus a refresh token in an httpOnly cookie. Every API call sends the access token; middleware verifies the signature and expiry, attaches the payload to <code>req.user</code>, and role middleware gates the route. Expired access → client silently hits the refresh endpoint → new access token. Logout/compromise → refresh token invalidated server-side. Key sentence: the JWT is signed not encrypted, so nothing sensitive goes in the payload.</p>
+</div></details>
+
+<details class="qa"><summary>PUT vs PATCH?</summary><div class="a">
+<p>PUT replaces the whole resource (missing fields conceptually cleared) and is idempotent; PATCH applies a partial change. In practice most "edit form" endpoints are PATCH.</p>
+</div></details>
+
+<details class="qa"><summary>How do you prevent SQL injection?</summary><div class="a">
+<p>Parameterized queries / prepared statements — user input is bound as data, never concatenated into SQL strings. ORMs and query builders do this by default. Plus least-privilege DB users and input validation as defense in depth. I built parameterized report filters over ClickHouse/SQL Server exactly this way.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ================= POSTGRES / MYSQL ================= -->
+<section class="topic" id="postgres" style="--spine:var(--spine-be)">
+<h2><span class="chip" style="background:var(--spine-be)"></span>PostgreSQL &amp; MySQL</h2>
+<p class="sub">Postgres is your primary store (SMRITI, personal projects on Neon). Know it as an engineer, not a query writer.</p>
+
+<div class="card" style="--spine:var(--spine-be)">
+<h3>Core concepts you must own</h3>
+<p class="lvl">Expected depth: strong on Postgres, comparative on MySQL</p>
+<ul>
+<li><span class="k">Indexes</span>: default B-tree — equality + range. Composite indexes serve leftmost prefixes. Partial indexes (<code>WHERE active</code>), covering indexes (index-only scans). GIN for JSONB/full-text. Cost: slower writes, more storage — index deliberately.</li>
+<li><span class="k">EXPLAIN ANALYZE</span>: your slow-query tool. Seq Scan on a big table with a selective filter = missing/unusable index; check row-estimate vs actual for stale stats.</li>
+<li><span class="k">MVCC</span>: writers don't block readers — updates create new row versions; old ones cleaned by VACUUM/autovacuum. Explains why Postgres handles concurrent read/write loads gracefully.</li>
+<li><span class="k">Transactions &amp; isolation</span>: default READ COMMITTED; REPEATABLE READ / SERIALIZABLE for stricter needs. Row locking with <code>SELECT … FOR UPDATE</code> for read-modify-write (e.g., inventory/stock — your Qlothe orders).</li>
+<li><span class="k">JSONB</span>: schemaless columns with indexing — good for variable payloads (device readings, metadata) inside a relational core.</li>
+<li><span class="k">Connection pooling</span>: connections are expensive processes; pool them (pg-pool, PgBouncer). Serverless platforms (Neon) pool at the proxy — nice modern detail you actually use.</li>
+<li>Postgres vs MySQL headline: Postgres = richer SQL (CTEs everywhere, window functions, JSONB, custom types, transactional DDL), strict standards; MySQL = ubiquitous, simple replication story, historically faster simple reads. Both are fine OLTP choices; team/ecosystem usually decides.</li>
+<li>Backups &amp; migrations at your level: schema migration tools (Prisma migrate — you ran these for Qlothe), never editing prod schema by hand.</li>
+</ul>
+</div>
+
+<div class="card" style="--spine:var(--spine-be)">
+<h3>Interview questions</h3>
+<p class="lvl">Q&amp;A</p>
+<details class="qa"><summary>How does a B-tree index make queries fast, and when is it useless?</summary><div class="a">
+<p>It keeps keys sorted in a balanced tree — lookup walks log(n) nodes instead of scanning every row, and range queries walk sorted leaves. Useless when: the query filters on a function of the column (<code>LOWER(email)</code> — needs an expression index), leading wildcard <code>LIKE '%x'</code>, low-selectivity columns (boolean), or when it's not the leftmost column of a composite index.</p>
+</div></details>
+<details class="qa"><summary>What is MVCC and what problem does it solve?</summary><div class="a">
+<p>Multi-Version Concurrency Control: every transaction sees a consistent snapshot; updates write new row versions instead of overwriting. Readers never block writers and vice versa — solving the classic reader/writer lock contention. Trade-off: dead row versions accumulate, so VACUUM reclaims them; a table with heavy updates and no vacuuming bloats.</p>
+</div></details>
+<details class="qa"><summary>Two requests try to buy the last item in stock. How do you prevent overselling?</summary><div class="a">
+<p>Do the check and decrement atomically. Options: (1) <code>UPDATE products SET stock = stock - 1 WHERE id = $1 AND stock &gt; 0</code> and check affected rows; (2) <code>SELECT … FOR UPDATE</code> inside a transaction to lock the row, then decide; (3) serializable isolation and retry on conflict. Never check-then-write in two separate statements without a lock — that's the race. <span class="qa-note">(This is literally your Qlothe checkout problem — say so.)</span></p>
+</div></details>
+<details class="qa"><summary>When would you store JSONB instead of normalizing?</summary><div class="a">
+<p>When the shape is variable or sparse and you rarely join/filter on inner fields — metadata blobs, raw payloads, per-tenant settings. Keep core entities (users, orders, readings) relational for integrity and query power; JSONB is a pressure valve, not the architecture. If a JSONB field starts appearing in every WHERE clause, promote it to a column.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ================= MONGODB ================= -->
+<section class="topic" id="mongo" style="--spine:var(--spine-be)">
+<h2><span class="chip" style="background:var(--spine-be)"></span>MongoDB</h2>
+<p class="sub">On your list but lighter in your recent work — keep answers conceptual and comparative, anchored to "when would I pick it."</p>
+
+<div class="card" style="--spine:var(--spine-be)">
+<h3>Core concepts you must own</h3>
+<p class="lvl">Expected depth: conversational-plus</p>
+<ul>
+<li><span class="k">Document model</span>: JSON-like BSON documents in collections; flexible schema per document. Data that's read together is stored together (embedding) instead of joined.</li>
+<li><span class="k">Embed vs reference</span>: embed for one-to-few, data owned by the parent (order + its line items); reference for one-to-many/many-to-many or independently accessed data. The design question IS the interview question.</li>
+<li>Indexes exist and matter just like SQL (single, compound, text); queries without them scan collections.</li>
+<li><span class="k">Aggregation pipeline</span>: <code>$match → $group → $sort → $project</code> stages — Mongo's GROUP BY. Know the shape, not every operator.</li>
+<li>Scaling story: replica sets (HA), sharding (horizontal partitioning by shard key) — built-in, historically its big sell.</li>
+<li>Transactions: multi-document ACID exists (4.0+), but the design philosophy is to model so single-document atomicity suffices.</li>
+<li><span class="k">When to choose</span>: rapidly evolving schemas, document-shaped data, heavy denormalized reads. When not: highly relational data with many cross-entity constraints and ad-hoc joins — your utility/billing world is relational for good reason. That judgment is the strongest answer you can give.</li>
+</ul>
+<details class="qa"><summary>Likely question: SQL vs NoSQL — how do you choose?</summary><div class="a">
+<p>"I start from the data's relationships and consistency needs. Financial/utility records with strict integrity, cross-entity constraints, and unpredictable ad-hoc queries → relational (that's why SMRITI runs Postgres). Flexible, document-shaped content with evolving fields and read-together access patterns → document store. Scale isn't the deciding factor at first — Postgres scales further than people assume, and we pushed analytics to ClickHouse rather than to NoSQL."</p>
+</div></details>
+</div>
+</section>
+
+<!-- ================= CLICKHOUSE ================= -->
+<section class="topic" id="clickhouse" style="--spine:var(--spine-be)">
+<h2><span class="chip" style="background:var(--spine-be)"></span>ClickHouse</h2>
+<p class="sub">Your rarest, most memorable skill for a 1-YOE dev. Interviewers likely haven't used it — you get to teach, which is a power position. Nail the "why columnar" explanation.</p>
+
+<div class="card" style="--spine:var(--spine-be)">
+<h3>Core concepts you must own</h3>
+<p class="lvl">Expected depth: strong — this is your differentiator</p>
+<ul>
+<li><span class="k">OLTP vs OLAP</span>: Postgres/MySQL are row-oriented, optimized for many small transactional reads/writes of whole rows. ClickHouse is <span class="k">columnar</span>: each column stored separately — an aggregate over 3 columns of a billion-row table reads only those 3 columns, compressed. That's why analytics queries that take minutes in Postgres take sub-second in ClickHouse.</li>
+<li><span class="k">Compression</span>: similar values stored together compress extremely well (dates, repeated categories) — less I/O, the real bottleneck.</li>
+<li><span class="k">MergeTree</span> family: the core table engine — data written in sorted parts, merged in background; <code>ORDER BY</code> key defines the physical sort (your query-speed lever); partitioning (commonly by month — matches your <code>Con_diff_YYYYMM</code>-style monthly data layout).</li>
+<li><span class="k">Trade-offs — knowing these is what makes you credible</span>: batch inserts (not row-by-row OLTP writes), updates/deletes are heavyweight (mutations), no real transactions, joins weaker than Postgres — so it complements the OLTP store, never replaces it.</li>
+<li>Typical pipeline (yours!): operational data lands in OLTP / arrives via Kafka → batched into ClickHouse → dashboards and reports aggregate there. <code>SummingMergeTree</code>/materialized views for pre-aggregation.</li>
+</ul>
+<details class="qa"><summary>Likely question: Why did your team use ClickHouse instead of just PostgreSQL?</summary><div class="a">
+<p>"Scale and query shape. Utility consumption data is billions of monthly readings, and our reports are aggregations — sums and comparisons across zones, circles, divisions, and months. Row-store Postgres has to touch entire rows and can't compress that data well; ClickHouse stores each column separately, compresses it heavily, and scans only the columns a report needs, so month-over-month contract-demand reports over huge tables return in seconds. We kept transactional data in the relational store and treated ClickHouse as the analytics layer — batch-loaded, monthly-partitioned tables, with the ORDER BY key matched to our filter hierarchy."</p>
+</div></details>
+<details class="qa"><summary>Follow-up: What are ClickHouse's limitations?</summary><div class="a">
+<p>It's not an OLTP database: single-row inserts and frequent updates/deletes are anti-patterns (mutations rewrite data parts), there are no full ACID transactions, and point lookups/joins are weaker than a row store. You design around it: batch ingestion, denormalized wide tables, pre-aggregation with materialized views. Being fluent in the limitations is what proves real usage.</p>
+</div></details>
+</div>
+</section>
+<!-- ================= GIT ================= -->
+<section class="topic" id="git" style="--spine:var(--spine-devops)">
+<h2><span class="chip" style="background:var(--spine-devops)"></span>Git &amp; GitHub</h2>
+<p class="sub">Asked to verify you can work on a team. Answer with your actual workflow, not textbook definitions.</p>
+
+<div class="card" style="--spine:var(--spine-devops)">
+<h3>Core concepts you must own</h3>
+<p class="lvl">Expected depth: fluent daily-driver</p>
+<ul>
+<li><span class="k">Mental model</span>: commits are snapshots forming a DAG; branches are just movable pointers to commits; HEAD is where you are.</li>
+<li><span class="k">merge vs rebase</span>: merge preserves history with a merge commit; rebase replays your commits onto the new base for linear history. Golden rule: never rebase shared/pushed branches.</li>
+<li><span class="k">reset vs revert</span>: reset moves the branch pointer (soft: keep staged / mixed: keep working / hard: discard) — rewrites history; revert creates a new commit undoing an old one — safe on shared branches. On main, always revert.</li>
+<li><code>fetch</code> vs <code>pull</code>: fetch downloads without touching your work; pull = fetch + merge (or rebase with <code>--rebase</code>).</li>
+<li>Daily kit: <code>stash</code> (shelve WIP), <code>cherry-pick</code> (copy one commit — e.g., a hotfix to a release branch), <code>log --oneline --graph</code>, <code>diff --staged</code>, <code>.gitignore</code>.</li>
+<li><span class="k">Conflict resolution</span>: conflicts happen when both branches touched the same lines; markers <code>&lt;&lt;&lt;&lt; ==== &gt;&gt;&gt;&gt;</code>, resolve, stage, continue. Be ready to narrate doing this calmly.</li>
+<li>Team flow: feature branches off main → small commits → push → PR with review → CI checks → squash/merge → delete branch. Branch naming, meaningful commit messages.</li>
+</ul>
+<details class="qa"><summary>Likely question: You accidentally committed a secret / broke main. What do you do?</summary><div class="a">
+<p>Secret: rotate the credential immediately (history rewriting doesn't un-leak it), then remove from history if required (filter-repo) and add to .gitignore + a pre-commit scanner. Broken main: <code>git revert</code> the bad commit — safe, no history rewrite for teammates — fix properly on a branch. Knowing revert-not-reset on shared branches is the checkmark.</p>
+</div></details>
+<details class="qa"><summary>Describe your PR workflow at SAI.</summary><div class="a">
+<p>"Feature branch from main, scoped small. Commits tell a story. Push, open PR in Azure DevOps/GitHub with a description of what/why and screenshots for UI changes. Pipeline runs build + checks. A teammate reviews — I respond to comments with fixes, not arguments. Squash-merge to keep main linear, branch deleted. For urgent prod fixes: hotfix branch, expedited review, cherry-pick/merge back."</p>
+</div></details>
+</div>
+</section>
+
+<!-- ================= AZURE DEVOPS ================= -->
+<section class="topic" id="azure" style="--spine:var(--spine-devops)">
+<h2><span class="chip" style="background:var(--spine-devops)"></span>Azure DevOps &amp; CI/CD</h2>
+<p class="sub">Frame it as: you work inside a real delivery pipeline daily — boards, repos, pipelines — and understand what CI/CD buys a team.</p>
+
+<div class="card" style="--spine:var(--spine-devops)">
+<h3>Core concepts you must own</h3>
+<p class="lvl">Expected depth: practitioner-level</p>
+<ul>
+<li><span class="k">The suite</span>: Boards (work items, sprints), Repos (git + PR policies), Pipelines (CI/CD, YAML-defined), Artifacts (packages), Test Plans.</li>
+<li><span class="k">CI</span> — continuous integration: every push/PR triggers automated build + tests; broken code is caught before merge. Branch policies can require a passing pipeline + reviewer approval to merge — say you've worked under these.</li>
+<li><span class="k">CD</span> — continuous delivery/deployment: pipeline stages promote a built artifact through environments (dev → staging → prod), with approvals gating prod. Build once, deploy the same artifact everywhere.</li>
+<li>A YAML pipeline's anatomy: trigger → stages → jobs → steps (install, lint, test, build, publish). You don't need to recite syntax — you need the flow and the why.</li>
+<li>Environment config via variables/secrets (never in code); deployment strategies to know by name: rolling, blue-green, canary.</li>
+<li>Your adjacent experiences to mention: Vercel's git-push-to-deploy for Qlothe (CD in its purest form), Render for the media app.</li>
+</ul>
+<details class="qa"><summary>Likely question: What happens after you push code, until it reaches users?</summary><div class="a">
+<p>"Push triggers the CI pipeline: dependencies install, linters and tests run, the app builds. On a PR, branch policy blocks merging unless this passes and a reviewer approves. After merge, the CD stage deploys the built artifact to a staging environment; once verified — with approval for production — the same artifact is promoted to prod. Config differences come from environment variables, so the artifact never changes between environments. If something breaks, we roll back to the previous artifact."</p>
+</div></details>
+</div>
+</section>
+
+<!-- ================= KAFKA ================= -->
+<section class="topic" id="kafka" style="--spine:var(--spine-devops)">
+<h2><span class="chip" style="background:var(--spine-devops)"></span>Apache Kafka</h2>
+<p class="sub">Like ClickHouse, a standout for your level. You designed a meter-reading pipeline around it — every answer should end up back at that story.</p>
+
+<div class="card" style="--spine:var(--spine-devops)">
+<h3>Core concepts you must own</h3>
+<p class="lvl">Expected depth: architectural fluency</p>
+<ul>
+<li><span class="k">What it is</span>: a distributed, append-only commit log. Producers write events to <span class="k">topics</span>; consumers read at their own pace. Messages persist (retention period) — consuming doesn't delete, unlike a traditional queue.</li>
+<li><span class="k">Partitions</span>: a topic splits into partitions = the unit of parallelism and ordering. Order guaranteed only within a partition; a message key (e.g., meter id) routes all events for that key to the same partition — preserving per-meter order.</li>
+<li><span class="k">Consumer groups</span>: consumers in a group split partitions among themselves — scale processing by adding consumers (up to partition count). Different groups each get the full stream independently (OCR service and audit service both reading everything).</li>
+<li><span class="k">Offsets</span>: each consumer tracks its position per partition; committed offsets = resume point after crash. Commit timing decides delivery semantics.</li>
+<li><span class="k">Delivery semantics</span>: at-most-once (commit before processing — may lose), <span class="k">at-least-once</span> (process then commit — may duplicate → make processing idempotent; the standard practical answer), exactly-once (transactional, within Kafka-to-Kafka flows).</li>
+<li><span class="k">Why a queue at all</span>: decoupling (producer doesn't care who consumes), buffering (spikes absorbed — thousands of field uploads at once), resilience (consumer down → messages wait), replay (reset offsets, reprocess history).</li>
+<li>Replication: partitions have leader + follower replicas across brokers for fault tolerance.</li>
+</ul>
+<details class="qa"><summary>Likely question: Why Kafka in your pipeline instead of just calling the OCR service directly?</summary><div class="a">
+<p>"Three reasons. Spiky load: thousands of meter-reader uploads land in short windows — Kafka absorbs the burst while OCR processes at its own rate; a direct call would need the OCR service scaled for peak or requests would fail. Decoupling: the mobile API just acknowledges receipt and publishes; OCR, storage, and analytics consume independently — adding a new consumer later touches nothing upstream. Resilience and replay: if the OCR consumer crashes or has a bug, events wait in the log; we fix, reset offsets, and reprocess — with a synchronous call those readings would be lost. We keyed by meter id so each meter's readings stay ordered, and made processing idempotent since we run at-least-once."</p>
+</div></details>
+<details class="qa"><summary>Kafka vs RabbitMQ / a simple queue?</summary><div class="a">
+<p>Traditional brokers push messages and delete on ack — great for task queues and routing. Kafka is a durable log consumers pull from — built for high-throughput streams, multiple independent consumers, and replay. Rule of thumb: discrete jobs → RabbitMQ; event streams / analytics feeds / multiple readers → Kafka.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ================= POSTMAN ================= -->
+<section class="topic" id="postman" style="--spine:var(--spine-devops)">
+<h2><span class="chip" style="background:var(--spine-devops)"></span>Postman &amp; API testing</h2>
+<p class="sub">A small topic — one good workflow answer closes it.</p>
+
+<div class="card" style="--spine:var(--spine-devops)">
+<h3>What to be able to say</h3>
+<p class="lvl">Expected depth: brief &amp; practical</p>
+<ul>
+<li><span class="k">Collections</span> organized per service/module — shared with the team as living API docs.</li>
+<li><span class="k">Environments</span>: dev/staging/prod variables (base URL, tokens) — same requests, switched context; secrets in variables, never hardcoded.</li>
+<li>Auth flows: scripted login that stores the JWT into a variable which subsequent requests reference — testing RBAC by switching role tokens (directly relevant to you: verifying a viewer role gets 403 on admin endpoints).</li>
+<li>Test scripts: assertions on status/response shape; collection runner for smoke-testing a whole flow.</li>
+<li>Edge testing: malformed bodies, missing fields, expired tokens, wrong tenant's ids — where auth bugs hide.</li>
+</ul>
+</div>
+</section>
+
+<!-- ================= DSA ================= -->
+<section class="topic" id="dsa" style="--spine:var(--spine-core)">
+<h2><span class="chip" style="background:var(--spine-core)"></span>DSA — patterns &amp; must-do problems</h2>
+<p class="sub">For SDE-1/2 screens (including Amazon OA), pattern recognition beats grinding. Learn the 12 patterns, then drill the listed problems in each.</p>
+
+<div class="card" style="--spine:var(--spine-core)">
+<h3>Big-O first</h3>
+<p class="lvl">30 seconds per answer, no hesitation</p>
+<ul>
+<li>O(1) hash lookup · O(log n) binary search · O(n) single pass · O(n log n) good sorting · O(n²) nested loops · O(2ⁿ) naive recursion.</li>
+<li>Know your structures: array index O(1), search O(n) · hash map avg O(1) ops · balanced BST O(log n) · heap peek O(1), push/pop O(log n) · linked list insert-at-known-node O(1), search O(n).</li>
+<li>Space counts too — recursion depth is space (call stack).</li>
+</ul>
+</div>
+
+<div class="card" style="--spine:var(--spine-core)">
+<h3>The 12 patterns (with trigger phrases + drill problems)</h3>
+<p class="lvl">Recognize the trigger → recall the pattern</p>
+<h4>1 · Hash map / set</h4>
+<p>Trigger: "have we seen this before", counting, pairs. <em>Drill: Two Sum · Group Anagrams · Longest Consecutive Sequence.</em></p>
+<h4>2 · Two pointers</h4>
+<p>Trigger: sorted array, pair/triplet sums, in-place removal, palindromes. <em>Drill: Valid Palindrome · 3Sum · Container With Most Water.</em></p>
+<h4>3 · Sliding window</h4>
+<p>Trigger: "longest/shortest subarray/substring with condition". Grow right, shrink left while invalid. <em>Drill: Longest Substring Without Repeating Characters · Max Sum Subarray of Size K · Minimum Window Substring (hard).</em></p>
+<h4>4 · Stack</h4>
+<p>Trigger: matching pairs, nearest greater element, undo/nesting. <em>Drill: Valid Parentheses · Min Stack · Daily Temperatures (monotonic stack).</em></p>
+<h4>5 · Binary search</h4>
+<p>Trigger: sorted anything, "minimum X such that…", search space that's monotonic. <em>Drill: classic search · First/Last Position · Search in Rotated Sorted Array · Koko Eating Bananas (search on answer).</em></p>
+<h4>6 · Linked list</h4>
+<p>Trigger: reverse, middle, cycle. Slow/fast pointers + dummy head. <em>Drill: Reverse Linked List · Detect Cycle · Merge Two Sorted Lists · Remove Nth From End.</em></p>
+<h4>7 · Tree BFS/DFS</h4>
+<p>Trigger: levels → BFS (queue); paths/depths/subtrees → DFS (recursion). <em>Drill: Max Depth · Level Order Traversal · Validate BST · Lowest Common Ancestor · Diameter.</em></p>
+<h4>8 · Graph BFS/DFS</h4>
+<p>Trigger: grids, islands, connectivity, shortest unweighted path. Visited set always. <em>Drill: Number of Islands · Rotting Oranges (multi-source BFS) · Clone Graph · Course Schedule (topological sort / cycle detection).</em></p>
+<h4>9 · Heap / priority queue</h4>
+<p>Trigger: "top K", "Kth largest", streaming min/max. <em>Drill: Kth Largest Element · Top K Frequent Elements · Merge K Sorted Lists.</em></p>
+<h4>10 · Greedy + intervals</h4>
+<p>Trigger: scheduling, overlaps, "minimum number of…". Sort first. <em>Drill: Merge Intervals · Non-overlapping Intervals · Jump Game.</em></p>
+<h4>11 · Backtracking</h4>
+<p>Trigger: "all combinations/permutations/subsets". Choose → explore → un-choose. <em>Drill: Subsets · Permutations · Combination Sum · Word Search.</em></p>
+<h4>12 · Dynamic programming (intro level)</h4>
+<p>Trigger: "max/min ways", overlapping subproblems, choices at each step. Start: define state, recurrence, base case. <em>Drill: Climbing Stairs · House Robber · Coin Change · Longest Increasing Subsequence · Maximum Subarray (Kadane's — memorize).</em></p>
+</div>
+
+<div class="card" style="--spine:var(--spine-core)">
+<h3>Interview execution protocol</h3>
+<p class="lvl">How to behave in the live round — worth as much as the solution</p>
+<ul>
+<li><span class="k">Restate the problem</span> + confirm constraints (sizes, duplicates, negatives, sorted?).</li>
+<li>Say the <span class="k">brute force first</span> with its complexity — it proves structured thinking and is your safety net.</li>
+<li>Name the pattern you're reaching for and why. Talk while you think — silence reads as stuck.</li>
+<li>Dry-run your code on a small example + one edge case (empty, single element) before declaring done.</li>
+<li>State final time/space complexity unprompted.</li>
+<li>Stuck? Say what you know: "hash map gives me O(1) lookups but I'm missing how to handle X" — interviewers help people who narrate.</li>
+</ul>
+<details class="qa"><summary>Kadane's — the one algorithm to write from memory right now</summary><div class="a">
+<pre><code>function maxSubArray(nums) {
+  let best = nums[0], cur = nums[0];
+  for (let i = 1; i &lt; nums.length; i++) {
+    cur  = Math.max(nums[i], cur + nums[i]); // extend or restart
+    best = Math.max(best, cur);
+  }
+  return best; // O(n) time, O(1) space
+}</code></pre>
+</div></details>
+<details class="qa"><summary>Binary search template (off-by-one-proof)</summary><div class="a">
+<pre><code>let lo = 0, hi = arr.length - 1;
+while (lo &lt;= hi) {
+  const mid = lo + Math.floor((hi - lo) / 2);
+  if (arr[mid] === target) return mid;
+  arr[mid] &lt; target ? lo = mid + 1 : hi = mid - 1;
+}
+return -1;</code></pre>
+<p>For "minimum X satisfying condition": <code>while (lo &lt; hi)</code>, <code>ok(mid) ? hi = mid : lo = mid + 1</code>.</p>
+</div></details>
+<details class="qa"><summary>BFS template (grids &amp; trees)</summary><div class="a">
+<pre><code>const q = [start]; const seen = new Set([key(start)]);
+while (q.length) {
+  const size = q.length;              // process one level
+  for (let i = 0; i &lt; size; i++) {
+    const node = q.shift();
+    for (const nb of neighbors(node))
+      if (!seen.has(key(nb))) { seen.add(key(nb)); q.push(nb); }
+  }
+}</code></pre>
+</div></details>
+</div>
+</section>
+
+<!-- ================= DBMS ================= -->
+<section class="topic" id="dbms" style="--spine:var(--spine-core)">
+<h2><span class="chip" style="background:var(--spine-core)"></span>DBMS</h2>
+<p class="sub">The theory round. ACID, normalization, and isolation levels are the big three — and you have production stories for all of them.</p>
+
+<div class="card" style="--spine:var(--spine-core)">
+<h3>Core concepts you must own</h3>
+<p class="lvl">Expected depth: strong theory + applied</p>
+<h4>ACID — with one-line examples</h4>
+<ul>
+<li><span class="k">Atomicity</span>: all or nothing — order + payment + stock decrement commit together or roll back together.</li>
+<li><span class="k">Consistency</span>: constraints always hold — FKs, checks, uniques survive every transaction.</li>
+<li><span class="k">Isolation</span>: concurrent transactions don't see each other's half-done work.</li>
+<li><span class="k">Durability</span>: committed = survives crash (write-ahead logging).</li>
+</ul>
+<h4>Isolation levels ↔ anomalies (the matching table they love)</h4>
+<ul>
+<li>READ UNCOMMITTED → allows dirty reads (seeing uncommitted data).</li>
+<li>READ COMMITTED (PG default) → no dirty reads; <span class="k">non-repeatable reads</span> possible (row changes between your two reads).</li>
+<li>REPEATABLE READ → stable rows; <span class="k">phantoms</span> possible (new rows matching your WHERE appear) — PG's implementation actually prevents most phantoms via snapshots.</li>
+<li>SERIALIZABLE → as if transactions ran one-by-one; cost = aborts/retries.</li>
+</ul>
+<h4>Normalization</h4>
+<ul>
+<li>1NF atomic values · 2NF no partial dependency on composite key · 3NF no transitive dependency (non-key → non-key). BCNF: every determinant is a key.</li>
+<li><span class="k">Denormalization</span> is a deliberate read-optimization trade — your ClickHouse wide reporting tables are the perfect example. Normalize OLTP, denormalize OLAP.</li>
+</ul>
+<h4>Keys, locks, and the rest</h4>
+<ul>
+<li>Primary vs unique vs foreign vs composite vs surrogate keys; candidate key = could be primary.</li>
+<li>Optimistic (version column, check at write) vs pessimistic (lock rows up front) concurrency — optimistic when conflicts are rare.</li>
+<li>Deadlocks: circular waits; DBs detect and kill one — apps should retry; prevention: acquire locks in consistent order.</li>
+<li>Clustered index (table physically ordered by it — one per table) vs non-clustered (separate structure pointing at rows).</li>
+<li>Stored procedures/triggers: know what they are; opinion allowed — logic in app code is easier to version and test.</li>
+</ul>
+</div>
+
+<div class="card" style="--spine:var(--spine-core)">
+<h3>Interview questions</h3>
+<p class="lvl">Q&amp;A</p>
+<details class="qa"><summary>Explain isolation levels with a real bug they prevent.</summary><div class="a">
+<p>"Take a balance check + deduction. Under READ COMMITTED, two concurrent requests can both read balance 100, both deduct 80, and you go negative — a lost-update style race. Fixes: lock the row (<code>SELECT FOR UPDATE</code>), make the write conditional (<code>WHERE balance &gt;= 80</code>), or raise isolation to SERIALIZABLE and retry on conflict. The point isn't the highest level everywhere — it's knowing which anomaly you're paying to prevent."</p>
+</div></details>
+<details class="qa"><summary>Why normalize? When would you denormalize?</summary><div class="a">
+<p>Normalization removes redundancy so a fact lives in one place — no update anomalies, smaller writes, integrity by construction. I denormalize when read performance across joins becomes the bottleneck and the data is read-mostly: reporting tables, caches, analytics stores. In our stack that split is architectural — normalized Postgres for transactions, flat wide tables in ClickHouse for reports.</p>
+</div></details>
+<details class="qa"><summary>What's a transaction deadlock and how do you handle it?</summary><div class="a">
+<p>Two transactions each hold a lock the other needs — T1 locked row A wants B; T2 locked B wants A. The DB detects the cycle and aborts one. Handling: keep transactions short, touch tables/rows in a consistent order across the codebase, and wrap transactional calls with retry logic since a deadlock abort is retryable by design.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ================= SYSTEM DESIGN ================= -->
+<section class="topic" id="system-design" style="--spine:var(--spine-core)">
+<h2><span class="chip" style="background:var(--spine-core)"></span>System Design</h2>
+<p class="sub">At 1 YOE they test vocabulary, trade-off thinking, and whether you can design what you've actually built. Your OCR pipeline is a legit system-design answer — use it.</p>
+
+<div class="card" style="--spine:var(--spine-core)">
+<h3>The building blocks — one-liner each</h3>
+<p class="lvl">Expected depth: fluent vocabulary, honest scope</p>
+<ul>
+<li><span class="k">Vertical vs horizontal scaling</span>: bigger machine (limit + single point of failure) vs more machines (needs statelessness + load balancing).</li>
+<li><span class="k">Load balancer</span>: distributes traffic (round robin / least connections), health-checks instances.</li>
+<li><span class="k">Stateless services</span>: any instance can serve any request (JWT, externalized sessions) — the precondition for horizontal scale.</li>
+<li><span class="k">Caching</span>: layers — browser, CDN, app cache (Redis), DB. Strategy: cache-aside (read: try cache → miss → DB → fill). Invalidation: TTLs, or evict-on-write. Cite: caching heavy monthly report aggregates that don't change after month close — an ideal cache case.</li>
+<li><span class="k">DB scaling ladder</span>: indexes/query tuning → read replicas (read-heavy) → caching → partitioning → sharding (last resort; picks a shard key, complicates joins/transactions).</li>
+<li><span class="k">Message queues</span>: decouple + absorb bursts + retry (your Kafka section).</li>
+<li><span class="k">CAP</span>: under a network partition, choose consistency (refuse/serve errors) or availability (serve possibly-stale data). Banking → C; feeds/dashboards → A is often fine.</li>
+<li><span class="k">Object storage</span> (S3/Blob) for files — DB stores the reference; presigned URLs for direct upload/download.</li>
+<li>Observability: logs, metrics, health endpoints; timeouts + retries with backoff + idempotency keys on every external call.</li>
+<li>API gateway, rate limiting (token bucket), WebSockets vs polling for live dashboards — know the words.</li>
+</ul>
+</div>
+
+<div class="card" style="--spine:var(--spine-core)">
+<h3>The answer framework + your prepared design</h3>
+<p class="lvl">Practice this out loud twice</p>
+<h4>Framework (any question)</h4>
+<ul>
+<li>1 · Clarify requirements + scale (users, reads vs writes, data size, latency).</li>
+<li>2 · High-level boxes: client → LB → API → DB/cache/queue/storage.</li>
+<li>3 · Data model sketch.</li>
+<li>4 · Deep-dive the interesting component; state trade-offs.</li>
+<li>5 · Bottlenecks + evolution ("at 10x, I'd…").</li>
+</ul>
+<details class="qa"><summary>Prepared: "Design a system to collect meter readings from 10,000 field agents." (= your project)</summary><div class="a">
+<p>"Requirements: photo + reading uploads, spiky (morning bursts), unreliable field networks, downstream OCR verification, analytics for the utilities. Write-heavy pipeline.</p>
+<p>Mobile app is offline-first — readings persist to local SQLite with a sync queue. Uploads hit the API through an LB; the API validates, drops the image into object storage, and publishes an event (meter id key) to Kafka — responding fast; heavy work is async. Consumer groups: OCR service pulls, extracts values, writes verified readings to the relational store; a second pipeline batches events into ClickHouse for analytics. Idempotency keys on uploads since retries are guaranteed with offline sync + at-least-once delivery. Kafka absorbs the morning burst — OCR scales by consumer count up to partition count.</p>
+<p>Failure notes: OCR down → events wait, replay from offsets; duplicate uploads → dedupe on idempotency key; per-meter ordering → partition key. At 10x: more partitions, autoscaled consumers, monthly-partitioned ClickHouse tables with pre-aggregated views."</p>
+<p class="qa-note">This lands hard precisely because every piece is real. Deliver it as your own design decisions, with the trade-offs you weighed.</p>
+</div></details>
+<details class="qa"><summary>Prepared: "Design a URL shortener" (the classic — have it ready)</summary><div class="a">
+<p>Requirements: shorten + redirect, read-heavy (100:1). API: POST /shorten, GET /:code → 301/302. Code generation: base62 of an auto-increment id (or random 7-char with collision check). Data: code → long_url, created_at, expiry; single indexed table. Reads dominated by cache: Redis in front of DB (cache-aside), CDN optional. Scale: stateless API behind LB; DB read replicas; if truly huge, shard by code prefix. Extras if asked: rate limiting, analytics via event stream (Kafka → columnar store — your home ground), custom aliases as unique-constrained rows. 301 vs 302: 301 cached by browsers (fewer hits, worse analytics), 302 lets you count clicks.</p>
+</div></details>
+</div>
+</section>
+<!-- ================= PROJECTS ================= -->
+<section class="topic" id="projects" style="--spine:var(--spine-hr)">
+<h2><span class="chip" style="background:var(--spine-hr)"></span>Project stories — STAR format</h2>
+<p class="sub">Every technical claim on your resume needs a 90-second story. Practice these aloud; they carry more weight than any trivia answer.</p>
+
+<div class="card" style="--spine:var(--spine-hr)">
+<h3>Story 1 · SMRITI 3.0 — the headline</h3>
+<p class="lvl">Use for: "tell me about your current project" / auth / RBAC / multi-tenant</p>
+<ul>
+<li><span class="k">Situation</span>: UP power distribution companies (PVVNL, DVVNL, UPCL) needed one analytics platform over massive consumption data, with strict separation between organizations.</li>
+<li><span class="k">Task</span>: Build dashboards + reporting with secure authentication and role-based, tenant-scoped access.</li>
+<li><span class="k">Action</span>: React/TypeScript frontend with role-driven rendering; Node/Express APIs with JWT auth, RBAC middleware, and tenant scoping enforced in queries — not just hidden in the UI. Hardened auth flows and closed identified vulnerabilities.</li>
+<li><span class="k">Result</span>: A materially more reliable platform (~50–60% improvement tied to closing key vulnerabilities and auth hardening — <em>be ready to explain how you assessed this: what the vulnerabilities were, what changed</em>), serving multiple discoms from one codebase.</li>
+</ul>
+</div>
+
+<div class="card" style="--spine:var(--spine-hr)">
+<h3>Story 2 · DAMRF — delivery &amp; ownership</h3>
+<p class="lvl">Use for: "a project you shipped end-to-end" / working with stakeholders / bilingual UI</p>
+<ul>
+<li><span class="k">Situation</span>: Gujarat's APMC processes ran on paper — slow approvals, no tracking.</li>
+<li><span class="k">Task</span>: Digitize into a multi-level online approval and verification workflow.</li>
+<li><span class="k">Action</span>: Built the React/TypeScript workflow UI with role-based access at each approval level, API integrations, and a bilingual (Gujarati/English) interface; optimized performance and coordinated with backend teams for deployment.</li>
+<li><span class="k">Result</span>: Paper workflows replaced with online, trackable approvals for a state government client — shipped within my first months, contributing to my internship converting to full-time in 2 months.</li>
+</ul>
+</div>
+
+<div class="card" style="--spine:var(--spine-hr)">
+<h3>Story 3 · OCR pipeline — architecture thinking</h3>
+<p class="lvl">Use for: system design / hardest technical problem / trade-off questions</p>
+<ul>
+<li><span class="k">Situation</span>: Field agents in Odisha capture meter photos on unreliable networks; readings must be extracted, verified, stored, analyzed.</li>
+<li><span class="k">Task</span>: Design the system architecture — mobile flows, secure APIs, offline sync, and a data pipeline that survives bursts and failures.</li>
+<li><span class="k">Action</span>: Offline-first mobile design (local persistence + sync queue + idempotent uploads); Kafka decoupling ingestion from OCR processing; multi-storage strategy — blob for images, MySQL for verified records, ClickHouse for analytics.</li>
+<li><span class="k">Result</span>: An architecture where spikes are absorbed, consumer failures are replayable, and no field data is lost to connectivity. <em>(Be precise about your role: you designed architecture and data flows — say "designed" not "built and operated at scale" unless true.)</em></li>
+</ul>
+</div>
+
+<div class="card" style="--spine:var(--spine-hr)">
+<h3>Story 4 · A failure/learning story — mandatory to prepare</h3>
+<p class="lvl">Use for: "tell me about a mistake" / "conflict or setback"</p>
+<p>Pick something true and small-but-real. A safe template from your world: an early useEffect/stale-state bug or a report query that was fine in dev but slow on production data volumes — Situation, what went wrong, how you diagnosed (profiling / EXPLAIN), the fix, and the habit you adopted (measuring before shipping, testing against realistic data). Interviewers reject candidates who claim no failures; a crisp, owned mistake with a changed habit scores higher than a fake weakness.</p>
+</div>
+
+<div class="callout"><strong>Claim-audit before any interview:</strong> the ~50–60% reliability number must have a one-line measurement story. Angular and Python are listed — Angular is conceptual (positioning script in the Angular section), Python is backed by your reporting apps. Never let an interviewer discover a gap you didn't flag first.</div>
+</section>
+
+<!-- ================= BEHAVIORAL ================= -->
+<section class="topic" id="behavioral" style="--spine:var(--spine-hr)">
+<h2><span class="chip" style="background:var(--spine-hr)"></span>Behavioral &amp; HR round</h2>
+<p class="sub">Amazon-style interviews weight this heavily (Leadership Principles). Every answer = STAR, 90 seconds, ends with a result.</p>
+
+<div class="card" style="--spine:var(--spine-hr)">
+<h3>The questions you will definitely get</h3>
+<p class="lvl">Prepare word-for-word openings</p>
+
+<details class="qa"><summary>"Tell me about yourself." — your 60-second version</summary><div class="a">
+<p>"I'm a full-stack developer with a year at SAI Computers building government and utility-sector platforms. I work across React/TypeScript frontends and Node/Postgres backends — currently on SMRITI 3.0, an analytics platform for UP's power distribution companies, where I've built the authentication, RBAC, and multi-tenant layers. Before that I shipped a workflow digitization system for the Government of Gujarat, and designed the architecture for an OCR-based meter reading pipeline using Kafka and ClickHouse. I converted from intern to full-time in two months, and outside work I build my own products — including an e-commerce brand I'm co-founding as CTO. I'm looking for a team where I can go deeper on scalable backend systems."</p>
+<p class="qa-note">Tune the last line to the company. Keep it under a minute — it sets up follow-ups on YOUR strongest ground.</p>
+</div></details>
+
+<details class="qa"><summary>"Why are you leaving after one year?"</summary><div class="a">
+<p>Frame growth, never complaints: "I've had unusual ownership for a first year — shipped to two state governments, designed real architecture. I'm looking for the things my current scope can't offer: larger-scale systems, stronger engineering mentorship, and deeper code-review culture. I'd rather make that move while my learning curve is steep." Do not mention salary first; if asked, it's "a factor, not the driver."</p>
+</div></details>
+
+<details class="qa"><summary>"Tell me about a time you disagreed with a decision." (Amazon LP: Have Backbone, Disagree &amp; Commit)</summary><div class="a">
+<p>Structure: technical disagreement → you argued with data/prototype → decision went either way → you committed fully → result + relationship intact. From your world: pushing for parameterized/reusable report components vs one-off pages, or advocating a schema/index change backed by an EXPLAIN comparison. The scoring criterion is respectful evidence-based pushback + genuine commitment afterward.</p>
+</div></details>
+
+<details class="qa"><summary>"Tell me about a time you had to deliver under a tight deadline." (LP: Deliver Results / Bias for Action)</summary><div class="a">
+<p>Your natural material: government client deadlines on DAMRF or monthly report cycles for the discoms. Structure: the constraint → how you cut scope intelligently (shipped the critical path, deferred polish) → communication with stakeholders → delivered → what you'd automate next time.</p>
+</div></details>
+
+<details class="qa"><summary>"Biggest strength / weakness?"</summary><div class="a">
+<p>Strength: pick one with evidence — "I ship end-to-end without hand-holding; intern to full-time in two months because I took ownership of modules early." Weakness: real + being fixed — e.g., "I default to doing things myself instead of asking early; I've started timeboxing — if I'm stuck past a set time, I raise it with context and what I've tried." Never "perfectionism."</p>
+</div></details>
+
+<details class="qa"><summary>Amazon Leadership Principles — minimum viable map</summary><div class="a">
+<ul>
+<li><span class="k">Customer Obsession</span> → bilingual UI decisions made for real field users, offline-first because agents have no signal.</li>
+<li><span class="k">Ownership</span> → intern-to-FTE story; owning modules end-to-end.</li>
+<li><span class="k">Dive Deep</span> → EXPLAIN-driven query fix; debugging a production-only issue.</li>
+<li><span class="k">Invent &amp; Simplify</span> → reusable report components; parameterized query patterns.</li>
+<li><span class="k">Learn &amp; Be Curious</span> → picked up ClickHouse/Kafka on the job; personal projects.</li>
+<li><span class="k">Deliver Results</span> → DAMRF shipped to a state government.</li>
+</ul>
+<p>Prepare 5–6 stories total; each maps to 2–3 LPs. Reuse deliberately.</p>
+</div></details>
+
+<details class="qa"><summary>"Any questions for us?" — always have three</summary><div class="a">
+<ul>
+<li>"What does the first 90 days look like for this role — what would 'doing well' mean?"</li>
+<li>"How does the team handle code review and design review? Who mentors juniors?"</li>
+<li>"What's the hardest scaling or reliability problem the team is working on right now?"</li>
+</ul>
+<p>Questions signal seriousness; "no questions" signals the opposite.</p>
+</div></details>
+</div>
+
+<div class="card" style="--spine:var(--spine-hr)">
+<h3>Final-week checklist</h3>
+<p class="lvl">Print-worthy</p>
+<ul>
+<li>Say the SMRITI, DAMRF, and OCR stories out loud — timed, 90s each.</li>
+<li>One-line measurement story for the reliability % claim.</li>
+<li>Angular positioning script memorized (or Angular dropped from resume).</li>
+<li>Kadane's, binary search, BFS templates writable from memory.</li>
+<li>2 SQL classics on paper: second-highest salary, top-N per group.</li>
+<li>Event loop explanation ≤ 60 seconds, browser AND Node versions.</li>
+<li>JWT + RBAC end-to-end flow ≤ 90 seconds.</li>
+<li>Why ClickHouse / why Kafka — your two differentiator monologues, polished.</li>
+<li>3 questions to ask them, tuned to the company.</li>
+</ul>
+</div>
+
+<footer>Built for interview cycles from July 2026 · Everything here is calibrated to ~1 YOE full-stack (React/Node/PG + ClickHouse/Kafka edge) · Drill with the search box: type a topic, answer aloud, then open the card to check.</footer>
+</section>
+
+</main>
+</div>
+<div class="backdrop" id="backdrop" aria-hidden="true"></div>
+<button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sideNav">☰ Topics</button>
+<script>
+// mobile nav drawer
+const nav = document.getElementById('sideNav');
+const btn = document.getElementById('menuBtn');
+const backdrop = document.getElementById('backdrop');
+
+function setNav(open) {
+  nav.classList.toggle('open', open);
+  backdrop.classList.toggle('show', open);
+  document.body.classList.toggle('nav-open', open);
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btn.textContent = open ? '✕ Close' : '☰ Topics';
+}
+btn.addEventListener('click', () => setNav(!nav.classList.contains('open')));
+backdrop.addEventListener('click', () => setNav(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
+// close drawer after picking a topic
+nav.addEventListener('click', e => { if (e.target.closest('a')) setNav(false); });
+
+// ---- page navigation: each topic shows as its own page ----
+const home = document.getElementById('home');
+const sections = [...document.querySelectorAll('section.topic')];
+const tabs = [...document.querySelectorAll('nav.side a.tab')];
+const input = document.getElementById('search');
+const mainEl = document.querySelector('main');
+
+// ordered list of page ids for prev/next (home + all sections)
+const order = ['home', ...sections.map(s => s.id)];
+const titleOf = id => id === 'home'
+  ? 'Start here'
+  : (document.getElementById(id).querySelector('h2').textContent.trim());
+
+function show(id, push) {
+  if (!order.includes(id)) id = 'home';
+  // toggle views
+  home.classList.toggle('active', id === 'home');
+  sections.forEach(s => s.classList.toggle('active', s.id === id));
+  // highlight tab
+  tabs.forEach(t => t.classList.toggle('current', t.getAttribute('href') === '#' + id));
+  // build breadcrumb + pager inside the active section
+  if (id !== 'home') decorate(document.getElementById(id), id);
+  // reset any open cards on fresh page
+  document.querySelectorAll('details.qa[open]').forEach(d => { if (!input.value) d.open = false; });
+  if (push !== false && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+  mainEl.scrollTo ? mainEl.scrollTo(0, 0) : window.scrollTo(0, 0);
+  window.scrollTo(0, 0);
+}
+
+function decorate(sec, id) {
+  // breadcrumb
+  if (!sec.querySelector('.crumb')) {
+    const idx = order.indexOf(id);
+    const crumb = document.createElement('div');
+    crumb.className = 'crumb';
+    crumb.innerHTML = '<a href="#home">Handbook</a> &nbsp;›&nbsp; ' + titleOf(id);
+    sec.prepend(crumb);
+    // pager
+    const prevId = order[idx - 1], nextId = order[idx + 1];
+    const pager = document.createElement('div');
+    pager.className = 'pager';
+    pager.innerHTML =
+      '<button class="prev" ' + (prevId ? 'data-go="' + prevId + '"' : 'disabled') + '>' +
+        '<span class="plabel">‹ Previous</span><span class="ptitle">' + (prevId ? titleOf(prevId) : '—') + '</span></button>' +
+      '<button class="next" ' + (nextId ? 'data-go="' + nextId + '"' : 'disabled') + '>' +
+        '<span class="plabel">Next ›</span><span class="ptitle">' + (nextId ? titleOf(nextId) : '—') + '</span></button>';
+    sec.appendChild(pager);
+  }
+}
+
+// pager clicks (delegated)
+document.addEventListener('click', e => {
+  const b = e.target.closest('.pager button[data-go]');
+  if (b) show(b.dataset.go);
+});
+
+// hash navigation (sidebar links, home cards, back/forward)
+function fromHash() { show((location.hash || '#home').slice(1), false); }
+window.addEventListener('hashchange', fromHash);
+
+// ---- search: spans ALL topics, shows matches across pages ----
+input.addEventListener('input', () => {
+  const q = input.value.trim().toLowerCase();
+  if (!q) { document.querySelectorAll('.hidden').forEach(el => el.classList.remove('hidden')); fromHash(); return; } // empty -> back to current page
+  // search mode: reveal every section, filter cards
+  home.classList.remove('active');
+  tabs.forEach(t => t.classList.remove('current'));
+  sections.forEach(sec => {
+    let hitInSec = false;
+    sec.querySelectorAll('details.qa, .card').forEach(el => {
+      const hit = el.textContent.toLowerCase().includes(q);
+      el.classList.toggle('hidden', !hit);
+      if (hit) { hitInSec = true; if (el.tagName === 'DETAILS') el.open = true; }
+    });
+    const titleHit = sec.querySelector('h2').textContent.toLowerCase().includes(q);
+    sec.classList.toggle('active', hitInSec || titleHit);
+    if (titleHit) sec.querySelectorAll('.card').forEach(c => c.classList.remove('hidden'));
+  });
+});
+// when search cleared, un-hide cards
+input.addEventListener('search', () => { if (!input.value) { document.querySelectorAll('.hidden').forEach(el => el.classList.remove('hidden')); fromHash(); } });
+
+// initial load
+fromHash();
+</script>
+</body>
+</html>
